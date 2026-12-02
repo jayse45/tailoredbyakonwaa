@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Custom Tailoring — Tailored by Akonwaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="book">
+  <div id="siteHeaderMount"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <p class="hero-eyebrow">Direct WhatsApp Atelier Booking</p>
+        <h1>Book Custom Tailoring</h1>
+        <p>Submit your preferred silhouette, fabric choice, event date, and UK size or custom inches—your structured brief opens straight in WhatsApp (+233 24 199 7591).</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:780px;">
+        <div class="showcase-frame">
+          <form id="bookPageForm">
+            <div class="form-grid" style="margin-bottom:14px;">
+              <div class="field">
+                <label for="bpService">Service Type</label>
+                <select id="bpService">
+                  <option value="Signature Style Made-to-Order">Signature Style Made-to-Order</option>
+                  <option value="Tailor Selected Atelier Fabric">Tailor Selected Atelier Fabric</option>
+                  <option value="Bring My Own Fabric / Inspo">Custom Design / Own Inspo</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bpStyle">Style / Inspiration Name</label>
+                <input id="bpStyle" type="text" placeholder="e.g. Berry Corset Set or Navy Executive Suit" />
+              </div>
+              <div class="field">
+                <label for="bpFabric">Fabric Choice</label>
+                <select id="bpFabric"></select>
+              </div>
+              <div class="field">
+                <label for="bpDate">Event / Needed By Date</label>
+                <input id="bpDate" type="date" />
+              </div>
+            </div>
+
+            <div class="segmented">
+              <button type="button" id="bpSizeStandard" class="active">Standard UK Size</button>
+              <button type="button" id="bpSizeCustom">Custom Measurements (Inches)</button>
+            </div>
+
+            <div id="bpStandardWrap" class="field" style="margin-bottom:14px;">
+              <label for="bpStandardSize">Select UK Size</label>
+              <select id="bpStandardSize">
+                <option value="UK 6">UK 6</option>
+                <option value="UK 8">UK 8</option>
+                <option value="UK 10" selected>UK 10</option>
+                <option value="UK 12">UK 12</option>
+                <option value="UK 14">UK 14</option>
+                <option value="UK 16">UK 16</option>
+                <option value="UK 18">UK 18</option>
+                <option value="UK 20">UK 20</option>
+              </select>
+            </div>
+
+            <div id="bpCustomWrap" class="form-grid hidden" style="margin-bottom:14px;">
+              <div class="field"><label for="bpBust">Bust (in)</label><input id="bpBust" type="text" placeholder="36" /></div>
+              <div class="field"><label for="bpWaist">Waist (in)</label><input id="bpWaist" type="text" placeholder="29" /></div>
+              <div class="field"><label for="bpHips">Hips (in)</label><input id="bpHips" type="text" placeholder="41" /></div>
+              <div class="field"><label for="bpLength">Full Length (in)</label><input id="bpLength" type="text" placeholder="58" /></div>
+            </div>
+
+            <div class="form-grid" style="margin-bottom:14px;">
+              <div class="field"><label for="bpName">Your Full Name</label><input id="bpName" type="text" required placeholder="Akua Mensah" /></div>
+              <div class="field"><label for="bpLocation">Delivery / Fitting Location</label><input id="bpLocation" type="text" placeholder="Sowutuom Studio / East Legon / London" /></div>
+            </div>
+
+            <div class="field" style="margin-bottom:18px;">
+              <label for="bpNotes">Neckline, Sleeve &amp; Design Notes</label>
+              <textarea id="bpNotes" rows="3" placeholder="Share lining preferences, sleeve style, or custom requests..."></textarea>
+            </div>
+
+            <div id="bpPreviewWrap" class="hidden" style="margin-bottom:16px;">
+              <div id="bpPreviewBox" class="msg-preview"></div>
+            </div>
+
+            <button type="submit" class="btn btn-wa">Send Tailoring Brief on WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+  <div id="sharedOverlaysMount"></div>
+
+  <script src="./data.js"></script>
+  <script src="./whatsapp-handoff.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

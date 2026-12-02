@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>His &amp; Hers Bespoke Studio — Tailored by Akonwaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="his-and-hers">
+  <div id="siteHeaderMount"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <p class="hero-eyebrow">For All Your His &amp; Hers Fashion Needs</p>
+        <h1>His &amp; Hers Bespoke Studio</h1>
+        <p>Pair one shared luxury textile across her sculpted silhouette and his tailored shirt &amp; trousers—built for weddings, church thanksgivings, and traditional engagements.</p>
+      </div>
+    </section>
+
+    <section class="charcoal-band">
+      <div class="container hishers-grid">
+        <div style="border:1px solid #444; padding:10px; background:#1F1F1F;">
+          <img src="./assets/images/look-his-hers.png" alt="Tailored by Akonwaa His and Hers Bespoke Set" style="width:100%; aspect-ratio:3/4; object-fit:cover; object-position:center top;" />
+        </div>
+
+        <div>
+          <p class="hero-eyebrow">Couple Configurator</p>
+          <h2 class="serif-title" style="color:#F5F5F5; margin-bottom:12px;">Design Your Matching Set</h2>
+          <p style="color:#D4D4D4; margin:0 0 18px;">Quick-pick a signature print below or customize both outfits, then send your brief directly to Akonwaa on WhatsApp.</p>
+
+          <div id="hhSwatchStrip" class="filter-row" style="margin-bottom:16px;"></div>
+
+          <div class="config-box">
+            <div class="form-grid">
+              <div class="field"><label for="hhFabric">Shared Fabric</label><select id="hhFabric"></select></div>
+              <div class="field"><label for="hhHerStyle">Her Tailored Style</label><select id="hhHerStyle"><option value="Fitted Ankara Gown with Mesh Sleeves">Fitted Ankara Gown with Mesh Sleeves</option><option value="Berry-Style Corset Top &amp; Flared Trousers">Structured Corset Top &amp; Flared Trousers</option><option value="Chocolate Satin &amp; Print Midi Dress">Satin &amp; Print Midi Dress</option><option value="Tailored Double-Breasted Pantsuit">Tailored Double-Breasted Pantsuit</option></select></div>
+              <div class="field"><label for="hhHisStyle">His Tailored Style</label><select id="hhHisStyle"><option value="Patterned Long-Sleeve Shirt &amp; Tailored Black Trousers">Patterned Shirt &amp; Tailored Trousers</option><option value="Half-Solid / Half-Print Tailored Short-Sleeve Set">Half-Solid / Half-Print Set</option><option value="Executive Two-Piece Suit with Print Pocket Trim">Executive Suit + Print Trim</option></select></div>
+              <div class="field"><label for="hhDate">Occasion Date</label><input id="hhDate" type="date" /></div>
+              <div class="field"><label for="hhName">Your Names</label><input id="hhName" type="text" placeholder="e.g. Kwame &amp; Abena" /></div>
+              <div class="field"><label for="hhNote">Trim / Fitting Notes</label><input id="hhNote" type="text" placeholder="e.g. Navy cuffs &amp; collar" /></div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
+              <button type="button" id="hhSendWaBtn" class="btn btn-light">Send His &amp; Hers Brief on WhatsApp</button>
+              <button type="button" id="hhAddBagBtn" class="btn btn-outline-light">Add Couple Set to Bag (₵1,450)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+  <div id="sharedOverlaysMount"></div>
+
+  <script src="./data.js"></script>
+  <script src="./whatsapp-handoff.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Fabrics by the Yard — Tailored by Akonwaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="fabrics">
+  <div id="siteHeaderMount"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <p class="hero-eyebrow">Vlisco-Inspired Textile Vault</p>
+        <h1>Curated Fabrics by the Yard</h1>
+        <p>Zoom in on the weave, pick 2, 4, or 6 yards to order loose fabric, or click <strong>Tailor Fabric</strong> to have Akonwaa sew it directly to your measurements.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-toolbar" style="align-items:flex-start; flex-direction:column;">
+          <div class="filter-row" role="tablist" aria-label="Filter by fabric type">
+            <button type="button" class="filter-pill active" data-fabric-type="all">All Fabrics</button>
+            <button type="button" class="filter-pill" data-fabric-type="wax">Wax Print / Ankara</button>
+            <button type="button" class="filter-pill" data-fabric-type="satin">Satin &amp; Silk</button>
+            <button type="button" class="filter-pill" data-fabric-type="kente">Kente &amp; Woven</button>
+            <button type="button" class="filter-pill" data-fabric-type="suiting">Suiting &amp; Lace</button>
+          </div>
+
+          <div class="filter-row" aria-label="Filter by color family">
+            <button type="button" class="filter-pill swatch-pill active" data-fabric-color="all">All Tones</button>
+            <button type="button" class="filter-pill swatch-pill" data-fabric-color="terracotta"><span class="swatch-dot" style="background:#C2592B;"></span>Terracotta / Gold</button>
+            <button type="button" class="filter-pill swatch-pill" data-fabric-color="cobalt"><span class="swatch-dot" style="background:#1D4ED8;"></span>Cobalt / Navy</button>
+            <button type="button" class="filter-pill swatch-pill" data-fabric-color="bronze"><span class="swatch-dot" style="background:#6E4B32;"></span>Bronze / Espresso</button>
+          </div>
+        </div>
+
+        <div id="fabricGrid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <section id="yardage-guide" class="section section-white" style="border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="centered-header">
+          <p class="eyebrow">Atelier Yardage Guide</p>
+          <h2 class="serif-title">How Many Yards Do You Need?</h2>
+          <div class="tba-divider"><span class="tba-divider-mark">TBA</span></div>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="step-num">2 yds</div>
+            <h3 class="card-title" style="margin-bottom:8px;">Tops, Corsets &amp; Short Shirts</h3>
+            <p class="card-desc">Ideal for structured puff-sleeve tops, gents short-sleeve patterned shirts, or contrast bodice accents paired with satin.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">4 yds</div>
+            <h3 class="card-title" style="margin-bottom:8px;">Midi Dresses &amp; Two-Piece Sets</h3>
+            <p class="card-desc">Perfect for fitted pencil/A-line midi dresses, gents long-sleeve shirts, or skirt-and-peplum sets.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">6 yds</div>
+            <h3 class="card-title" style="margin-bottom:8px;">Full Gowns &amp; His &amp; Hers</h3>
+            <p class="card-desc">Recommended for floor-length flared gowns, dramatic sleeves, or a coordinated couple outfit from one shared textile.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+  <div id="sharedOverlaysMount"></div>
+
+  <script src="./data.js"></script>
+  <script src="./whatsapp-handoff.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
