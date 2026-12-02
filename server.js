@@ -26,6 +26,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const IMAGES_DIR = path.join(PUBLIC_DIR, 'assets', 'images');
+const LOGOS_DIR = path.join(PUBLIC_DIR, 'assets', 'logos');
 
 const STATIC_ALLOWLIST = new Map([
   ['/', { file: path.join(PUBLIC_DIR, 'index.html'), type: 'text/html; charset=utf-8' }],
@@ -271,15 +272,16 @@ export function createServer() {
         return;
       }
 
-      if (req.method === 'GET' && pathname.startsWith('/assets/images/')) {
+      if (req.method === 'GET' && (pathname.startsWith('/assets/images/') || pathname.startsWith('/assets/logos/'))) {
+        const baseDir = pathname.startsWith('/assets/logos/') ? LOGOS_DIR : IMAGES_DIR;
         const safeName = path.basename(pathname);
         if (!/^[a-zA-Z0-9._-]+$/.test(safeName)) {
           sendJson(res, 400, { error: 'Invalid asset name' });
           return;
         }
-        const resolved = path.resolve(IMAGES_DIR, safeName);
-        if (!resolved.startsWith(path.resolve(IMAGES_DIR) + path.sep) || !fs.existsSync(resolved)) {
-          sendJson(res, 404, { error: 'Image not found' });
+        const resolved = path.resolve(baseDir, safeName);
+        if (!resolved.startsWith(path.resolve(baseDir) + path.sep) || !fs.existsSync(resolved)) {
+          sendJson(res, 404, { error: 'Asset not found' });
           return;
         }
         const ext = path.extname(safeName).toLowerCase();

@@ -119,7 +119,11 @@ body.page-home .site-header.scrolled {
   align-items: center;
   justify-content: center;
 }
-.brand-svg { height: 54px; width: auto; display: block; }
+.brand-logo-stacked { height: 74px; width: auto; display: block; }
+.brand-logo-horizontal { height: 42px; width: auto; display: none; }
+body.page-home .site-header.scrolled .brand-logo-stacked { display: none; }
+body.page-home .site-header.scrolled .brand-logo-horizontal { display: block; }
+.brand-logo-horizontal-always { height: 42px; width: auto; display: block; }
 
 .header-nav-row {
   display: flex;
@@ -314,11 +318,10 @@ body.page-home .site-header.scrolled {
   height: 1px;
   background: var(--accent);
 }
-.tba-divider-mark {
-  font-family: var(--font-script);
-  font-size: 1.25rem;
-  color: var(--accent-dark);
-  line-height: 1;
+.tba-divider-icon {
+  height: 28px;
+  width: auto;
+  display: block;
 }
 .wide-title {
   font-size: clamp(1.35rem, 2.4vw, 1.9rem);
@@ -983,6 +986,18 @@ body.page-home .site-header.scrolled {
   border-color: var(--charcoal);
 }
 
+.footer-logo {
+  height: 78px;
+  width: auto;
+  margin-bottom: 14px;
+  display: block;
+}
+.modal-logo {
+  height: 28px;
+  width: auto;
+  margin-bottom: 4px;
+  display: block;
+}
 .wa-float {
   position: fixed;
   right: 22px;
@@ -991,13 +1006,21 @@ body.page-home .site-header.scrolled {
   background: var(--charcoal);
   color: var(--bg);
   border: 1px solid var(--accent);
-  padding: 11px 18px;
+  padding: 10px 16px;
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.wa-float-icon {
+  height: 18px;
+  width: auto;
+  display: block;
 }
 .wa-float:hover { background: var(--text); }
 

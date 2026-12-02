@@ -127,6 +127,10 @@
       return '<a href="' + item.href + '"' + activeClass + '>' + item.label + '</a>';
     }).join('');
 
+    var headerLogoHtml = state.page === 'home'
+      ? '<img src="./assets/logos/logo-stacked-light.png" class="brand-logo brand-logo-stacked" alt="Tailored by Akonwaa" /><img src="./assets/logos/logo-horizontal-light.png" class="brand-logo brand-logo-horizontal" alt="Tailored by Akonwaa" />'
+      : '<img src="./assets/logos/logo-horizontal-light.png" class="brand-logo brand-logo-horizontal-always" alt="Tailored by Akonwaa" />';
+
     mount.innerHTML = [
       '<header id="siteHeader" class="site-header">',
       '  <div class="container">',
@@ -135,16 +139,7 @@
       '        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false">Menu</button>',
       '        <button type="button" id="openSearchBtn" class="icon-btn" aria-label="Search collections">Search</button>',
       '      </div>',
-      '      <a href="./index.html" class="brand-lockup" aria-label="Tailored by Akonwaa Home">',
-      '        <svg class="brand-svg" viewBox="0 0 220 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tailored by Akonwaa Logo">',
-      '          <path d="M110 6 L111.8 84 L110 90 L108.2 84 Z" fill="#F5F5F5" />',
-      '          <ellipse cx="110" cy="14" rx="1.2" ry="4" fill="#1A1A1A" />',
-      '          <path d="M110 14 C82 10, 72 34, 96 42 C126 51, 148 34, 134 18 C124 8, 96 18, 92 44 C88 68, 74 78, 62 72" fill="none" stroke="#8B7355" stroke-width="1.6" stroke-linecap="round" />',
-      '          <path d="M62 72 C92 64, 130 62, 162 74" fill="none" stroke="#F5F5F5" stroke-width="1.3" stroke-linecap="round" />',
-      '          <text x="110" y="49" text-anchor="middle" font-family="\'Great Vibes\', Georgia, serif" font-size="31" fill="#F5F5F5">Tailored</text>',
-      '          <text x="114" y="64" text-anchor="middle" font-family="\'Great Vibes\', Georgia, serif" font-size="18" fill="#E5E5E5">by Akonwaa</text>',
-      '        </svg>',
-      '      </a>',
+      '      <a href="./index.html" class="brand-lockup" aria-label="Tailored by Akonwaa Home">' + headerLogoHtml + '</a>',
       '      <div class="header-right">',
       '        <div class="currency-switcher" aria-label="Currency Selector">',
       '          <button type="button" class="currency-btn" data-currency="GHS">GHS ₵</button>',
@@ -187,7 +182,7 @@
       '  <div class="container">',
       '    <div class="footer-5col">',
       '      <div>',
-      '        <h3 class="footer-heading">Tailored by Akonwaa</h3>',
+      '        <img src="./assets/logos/logo-stacked-dark.png" class="footer-logo" alt="Tailored by Akonwaa" />',
       '        <p style="font-size:0.85rem; color:var(--text-muted); margin:0 0 10px;">A fashion designer\'s tailoring label by Hannabel Akonwaa Mensah. Made-to-order couture, executive suiting, and curated fabrics.</p>',
       '        <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">Roman Hills, Sowutuom — Accra, Ghana</p>',
       '      </div>',
@@ -261,7 +256,7 @@
       '<div id="bespokeModal" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="bespokeModalTitle">',
       '  <div class="modal-panel">',
       '    <div class="panel-head">',
-      '      <div><p class="eyebrow" style="margin-bottom:2px;">Bespoke Tailoring Brief</p><h2 id="bespokeModalTitle" class="card-title" style="font-size:1.5rem;">Book Custom Tailoring</h2></div>',
+      '      <div><img src="./assets/logos/logo-horizontal-dark.png" class="modal-logo" alt="Tailored by Akonwaa" /><h2 id="bespokeModalTitle" class="card-title" style="font-size:1.5rem;">Book Custom Tailoring</h2></div>',
       '      <button type="button" class="close-btn" data-close-modal="bespokeModal" aria-label="Close">&times;</button>',
       '    </div>',
       '    <form id="bespokeForm">',
@@ -295,7 +290,7 @@
       '<!-- Slide-Over Atelier Bag Drawer -->',
       '<div id="bagDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Your Atelier Bag">',
       '  <div class="drawer-panel">',
-      '    <div class="panel-head" style="margin-bottom:0;"><div><p class="eyebrow" style="margin-bottom:2px;">Tailored by Akonwaa</p><h2 class="card-title" style="font-size:1.5rem;">Your Atelier Bag</h2></div><button type="button" class="close-btn" id="closeBagBtn" aria-label="Close">&times;</button></div>',
+      '    <div class="panel-head" style="margin-bottom:0;"><div><img src="./assets/logos/logo-horizontal-dark.png" class="modal-logo" alt="Tailored by Akonwaa" /><h2 class="card-title" style="font-size:1.5rem;">Your Atelier Bag</h2></div><button type="button" class="close-btn" id="closeBagBtn" aria-label="Close">&times;</button></div>',
       '    <div id="bagItemsList"></div>',
       '    <div id="bagTotalRow" style="font-weight:700; font-size:1rem; padding-top:8px; border-top:1px solid var(--border);"></div>',
       '    <div class="field"><label for="bagName">Your Name</label><input id="bagName" type="text" placeholder="Efua Boateng" /></div>',
@@ -306,7 +301,7 @@
       '  </div>',
       '</div>',
 
-      '<button type="button" id="floatingWaBtn" class="wa-float" aria-label="Chat with Tailored by Akonwaa on WhatsApp">WhatsApp Atelier</button>'
+      '<button type="button" id="floatingWaBtn" class="wa-float" aria-label="Chat with Tailored by Akonwaa on WhatsApp"><img src="./assets/logos/logo-icon-light.png" class="wa-float-icon" alt="" /><span>WhatsApp Atelier</span></button>'
     ].join('');
   }
 
