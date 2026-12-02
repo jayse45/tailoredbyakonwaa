@@ -1,0 +1,12 @@
+{
+  "name": "tailored-by-akonwaa",
+  "version": "1.0.0",
+  "description": "Tailored by Akonwaa — Bespoke Tailoring, His & Hers Sets, and Luxury Fabrics storefront with Option 1 (Zero-API wa.me) and Option 2 (Meta Cloud API + Coexistence + 1000/mo Free Guard).",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

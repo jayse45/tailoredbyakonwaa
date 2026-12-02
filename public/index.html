@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailored by Akonwaa — Bespoke Tailoring, His &amp; Hers &amp; Luxury Fabrics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>Made-to-Order Tailoring · His &amp; Hers · Luxury Fabrics · Accra &amp; Worldwide Delivery</span>
+      <div class="currency-switcher" aria-label="Currency Selector">
+        <button type="button" class="currency-btn active" data-currency="GHS">GHS ₵</button>
+        <button type="button" class="currency-btn" data-currency="USD">USD $</button>
+        <button type="button" class="currency-btn" data-currency="GBP">GBP £</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Atelier Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false">Menu</button>
+        <nav id="primaryNav" class="nav-links" aria-label="Primary Navigation">
+          <a href="#tailoring">Tailoring</a>
+          <a href="#his-hers">His &amp; Hers</a>
+          <a href="#fabrics">Fabrics</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#process">Process</a>
+        </nav>
+      </div>
+
+      <!-- Brand Book Needle & Thread SVG Lockup (Replaceable with exported logo image anytime) -->
+      <a href="#top" class="brand-lockup" aria-label="Tailored by Akonwaa Home">
+        <svg class="brand-svg" viewBox="0 0 220 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tailored by Akonwaa Logo">
+          <!-- Vertical needle -->
+          <path d="M110 6 L111.8 84 L110 90 L108.2 84 Z" fill="#2A2A2A" />
+          <ellipse cx="110" cy="14" rx="1.2" ry="4" fill="#F5F5F5" />
+          <!-- Looping thread silhouette -->
+          <path d="M110 14 C82 10, 72 34, 96 42 C126 51, 148 34, 134 18 C124 8, 96 18, 92 44 C88 68, 74 78, 62 72" fill="none" stroke="#8B7355" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M62 72 C92 64, 130 62, 162 74" fill="none" stroke="#2A2A2A" stroke-width="1.3" stroke-linecap="round" />
+          <!-- Script wordmark -->
+          <text x="110" y="49" text-anchor="middle" font-family="'Great Vibes', Georgia, serif" font-size="31" fill="#2A2A2A">Tailored</text>
+          <text x="114" y="64" text-anchor="middle" font-family="'Great Vibes', Georgia, serif" font-size="18" fill="#1A1A1A">by Akonwaa</text>
+        </svg>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" id="openBookModalBtn" class="btn btn-dark btn-sm">Book Tailoring</button>
+        <button type="button" id="openBagBtn" class="btn btn-outline btn-sm">Bag (<span id="bagCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section (Woodin-Inspired Editorial Tailoring First) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Tailored by Akonwaa · Sowutuom, Accra</p>
+          <h1>Tailored to Your Silhouette. Cut for Every Occasion.</h1>
+          <p class="hero-lead">
+            A fashion designer's tailoring label crafting structured occasionwear, executive suiting, His &amp; Hers sets, and curated luxury fabrics—fitted around you and coordinated directly via WhatsApp.
+          </p>
+          <div class="hero-ctas">
+            <button type="button" id="heroBookBtn" class="btn btn-dark">Book Custom Tailoring</button>
+            <a href="#fabrics" class="btn btn-outline">Shop Fabrics by the Yard</a>
+          </div>
+          <div class="trust-strip">
+            <div>
+              <strong>Roman Hills, Sowutuom</strong>
+              Accra Atelier &amp; Worldwide Delivery
+            </div>
+            <div>
+              <strong>7–14 Day Turnaround</strong>
+              Made-to-Order Precision Fit
+            </div>
+            <div>
+              <strong>Direct WhatsApp Atelier</strong>
+              +233 24 199 7591
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img src="./assets/images/hero-tailoring.png" alt="Tailored by Akonwaa structured Ankara occasionwear editorial portrait" />
+          <div class="hero-caption">
+            <span>Lookbook 2026 · Tailored by Akonwaa Signature Pieces</span>
+            <span>Made to Order</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Signature Tailoring Lookbook -->
+    <section id="tailoring" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Signature Tailoring</p>
+            <h2 class="section-title">Made-to-Order Collections</h2>
+            <p class="section-desc">
+              Choose any signature silhouette below to tailor in your exact measurements or ask Hannabel to customize the neckline, sleeve, or textile.
+            </p>
+          </div>
+          <button type="button" id="customIdeaBtn" class="btn btn-outline btn-sm">Have Your Own Design? Send Inspo</button>
+        </div>
+
+        <div id="tailoringFilters" class="filter-row" role="tablist" aria-label="Filter tailoring styles">
+          <button type="button" class="filter-pill active" data-style-filter="all">All Styles</button>
+          <button type="button" class="filter-pill" data-style-filter="occasion">Occasionwear</button>
+          <button type="button" class="filter-pill" data-style-filter="suiting">Executive Suiting</button>
+          <button type="button" class="filter-pill" data-style-filter="corsets">Corsets &amp; Sets</button>
+          <button type="button" class="filter-pill" data-style-filter="menswear">Menswear</button>
+          <button type="button" class="filter-pill" data-style-filter="hishers">His &amp; Hers</button>
+        </div>
+
+        <div id="tailoringGrid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: His & Hers Bespoke Studio (Woodin-Inspired Dark Charcoal Band) -->
+    <section id="his-hers" class="charcoal-band">
+      <div class="container hishers-grid">
+        <div class="hishers-photo">
+          <img src="./assets/images/look-his-hers.png" alt="Tailored by Akonwaa His and Hers bespoke cobalt print couple outfits" />
+        </div>
+
+        <div>
+          <p class="eyebrow">His &amp; Hers Bespoke Studio</p>
+          <h2 class="section-title" style="color: #F5F5F5;">Coordinated Tailoring for Two.</h2>
+          <p class="section-desc" style="margin-bottom: 22px;">
+            Weddings, church thanksgivings, graduations, or traditional engagements—pair one shared luxury fabric across her sculpted silhouette and his crisp tailored shirt &amp; trousers.
+          </p>
+
+          <div class="config-box">
+            <div class="form-grid">
+              <div class="field">
+                <label for="hhFabric">Shared Fabric</label>
+                <select id="hhFabric"></select>
+              </div>
+              <div class="field">
+                <label for="hhHerStyle">Her Tailored Style</label>
+                <select id="hhHerStyle">
+                  <option value="Medallion Wax Flared Midi Dress">Medallion Wax Flared Midi Dress</option>
+                  <option value="Magenta Satin Puff-Sleeve Midi">Magenta Satin Puff-Sleeve Midi</option>
+                  <option value="Royal Cobalt Beaded Corset Gown">Royal Cobalt Beaded Corset Gown</option>
+                  <option value="Burnt Orange &amp; Teal Couture Gown">Burnt Orange &amp; Teal Couture Gown</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hhHisStyle">His Tailored Style</label>
+                <select id="hhHisStyle">
+                  <option value="Half-Black &amp; Medallion Print Tailored Shirt &amp; Trousers">Medallion Print &amp; Black Tailored Set</option>
+                  <option value="Magenta &amp; Teal Geometric Print Short-Sleeve Set">Magenta &amp; Teal Geometric Print Set</option>
+                  <option value="Amber &amp; Espresso Abstract Tailored Long-Sleeve Shirt">Amber Abstract Tailored Shirt</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hhDate">Occasion Date</label>
+                <input id="hhDate" type="date" />
+              </div>
+              <div class="field">
+                <label for="hhName">Your Name</label>
+                <input id="hhName" type="text" placeholder="e.g. Kwame &amp; Abena" />
+              </div>
+              <div class="field">
+                <label for="hhNote">Fitting / Color Notes</label>
+                <input id="hhNote" type="text" placeholder="e.g. Matching navy sleeve trim" />
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;">
+              <button type="button" id="hhSendWaBtn" class="btn btn-light">Send His &amp; Hers Brief on WhatsApp</button>
+              <button type="button" id="hhAddBagBtn" class="btn btn-outline-light">Add Couple Set to Bag</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Luxury Fabrics Gallery (Vlisco-Inspired) -->
+    <section id="fabrics" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Luxury Fabrics By The Yard</p>
+            <h2 class="section-title">Curated Textiles &amp; Prints</h2>
+            <p class="section-desc">
+              Order authentic fabrics by the yard—or select <strong>Tailor This Fabric</strong> on any textile to have Akonwaa cut and sew it directly to your measurements.
+            </p>
+          </div>
+        </div>
+
+        <div id="fabricTypeFilters" class="filter-row" role="tablist" aria-label="Filter by fabric type">
+          <button type="button" class="filter-pill active" data-fabric-type="all">All Fabrics</button>
+          <button type="button" class="filter-pill" data-fabric-type="wax">Wax Print / Ankara</button>
+          <button type="button" class="filter-pill" data-fabric-type="satin">Satin &amp; Silk</button>
+          <button type="button" class="filter-pill" data-fabric-type="kente">Kente &amp; Woven</button>
+          <button type="button" class="filter-pill" data-fabric-type="suiting">Suiting &amp; Mesh</button>
+        </div>
+
+        <div id="fabricColorFilters" class="filter-row" aria-label="Filter by color family">
+          <button type="button" class="filter-pill swatch-pill active" data-fabric-color="all">All Tones</button>
+          <button type="button" class="filter-pill swatch-pill" data-fabric-color="terracotta"><span class="swatch-dot" style="background:#C2592B;"></span>Terracotta / Gold</button>
+          <button type="button" class="filter-pill swatch-pill" data-fabric-color="cobalt"><span class="swatch-dot" style="background:#1D4ED8;"></span>Cobalt / Navy</button>
+          <button type="button" class="filter-pill swatch-pill" data-fabric-color="bronze"><span class="swatch-dot" style="background:#6E4B32;"></span>Bronze / Espresso</button>
+        </div>
+
+        <div id="fabricGrid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Atelier Process -->
+    <section id="process" class="section" style="border-top: 1px solid var(--border); background: var(--surface);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">How It Works</p>
+            <h2 class="section-title">From Fabric Selection to Final Fit</h2>
+          </div>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="step-num">01</div>
+            <h3 class="card-title" style="margin-bottom:8px;">Pick a Style or Fabric</h3>
+            <p class="card-desc">Browse our made-to-order looks or choose yardage from our Vlisco-inspired fabric gallery. Mix tailoring pieces and loose fabrics in one bag.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">02</div>
+            <h3 class="card-title" style="margin-bottom:8px;">Confirm Measurements on WhatsApp</h3>
+            <p class="card-desc">Your order opens directly in WhatsApp with your reference code, event date, and measurements—book an in-person Sowutuom fitting or virtual check-in.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">03</div>
+            <h3 class="card-title" style="margin-bottom:8px;">Tailored &amp; Delivered</h3>
+            <p class="card-desc">Once your 50% deposit is confirmed, our Accra atelier cuts, stitches, and finishes your piece in 7–14 days for Accra dispatch or worldwide courier.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Client Reviews -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Clients Review</p>
+            <h2 class="section-title">Loved by Style-Conscious Clients</h2>
+            <p class="section-desc">Real feedback from Accra, London, and diaspora clients who wore Tailored by Akonwaa.</p>
+          </div>
+          <a href="https://www.instagram.com/tailoredbyakonwaa/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View @tailoredbyakonwaa</a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <p class="review-quote">"The corset boning and flare on my berry set sat like a glove without a single alteration needed. Everyone asked who tailored it."</p>
+            <div class="review-author">Abena K. · East Legon (Corset &amp; Trousers)</div>
+          </article>
+          <article class="review-card">
+            <p class="review-quote">"Booked our His &amp; Hers thanksgiving outfits completely on WhatsApp from the UK. Measurements were spot on and DHL arrived 4 days early."</p>
+            <div class="review-author">Kwame &amp; Efua · London (His &amp; Hers Set)</div>
+          </article>
+          <article class="review-card">
+            <p class="review-quote">"Ordered 6 yards of the Sunburst Wax and had Akonwaa sew a satin-lined midi dress. The finishing inside is couture-level neat."</p>
+            <div class="review-author">Nana Ama D. · Cantonments (Fabric + Tailoring)</div>
+          </article>
+          <article class="review-card">
+            <p class="review-quote">"My navy executive pantsuit gives me so much confidence for board presentations. Sharp shoulders and breathable lining for Accra weather."</p>
+            <div class="review-author">Akosua M. · Airport Residential (Navy Suit)</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Atelier Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <svg class="brand-svg" viewBox="0 0 220 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tailored by Akonwaa Inverse Logo" style="height:64px; margin-bottom:10px;">
+            <path d="M110 6 L111.8 84 L110 90 L108.2 84 Z" fill="#F5F5F5" />
+            <ellipse cx="110" cy="14" rx="1.2" ry="4" fill="#1A1A1A" />
+            <path d="M110 14 C82 10, 72 34, 96 42 C126 51, 148 34, 134 18 C124 8, 96 18, 92 44 C88 68, 74 78, 62 72" fill="none" stroke="#8B7355" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M62 72 C92 64, 130 62, 162 74" fill="none" stroke="#F5F5F5" stroke-width="1.3" stroke-linecap="round" />
+            <text x="110" y="49" text-anchor="middle" font-family="'Great Vibes', Georgia, serif" font-size="31" fill="#F5F5F5">Tailored</text>
+            <text x="114" y="64" text-anchor="middle" font-family="'Great Vibes', Georgia, serif" font-size="18" fill="#E5E5E5">by Akonwaa</text>
+          </svg>
+          <p style="color:#D4D4D4; font-size:0.88rem; max-width:38ch; margin:0;">
+            Tailored by Akonwaa (TBA) — A fashion designer's tailoring label by Hannabel Akonwaa Mensah.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Atelier &amp; Contact</h3>
+          <ul class="footer-list">
+            <li>Roman Hills, Sowutuom — Accra, Ghana</li>
+            <li>WhatsApp / Phone: +233 24 199 7591 (0241997591)</li>
+            <li>Delivery across Accra, Nationwide &amp; International</li>
+            <li><a href="https://www.instagram.com/tailoredbyakonwaa/" target="_blank" rel="noopener noreferrer">Instagram: @tailoredbyakonwaa</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">WhatsApp Order Integration</h3>
+          <ul class="footer-list">
+            <li id="integrationStatusLine">Mode: Option 1 Direct WhatsApp Handoff ($0/mo)</li>
+            <li>Compatible with Option 2 Cloud API + Coexistence</li>
+            <li>Built-in 1,000/mo free service message guard</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Tailored by Akonwaa. All rights reserved.</span>
+        <span>Brand Palette: #F5F5F5 · #1A1A1A · #2A2A2A · #8B7355</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bespoke Tailoring & Measurements Modal -->
+  <div id="bespokeModal" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="bespokeModalTitle">
+    <div class="modal-panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow" style="margin-bottom:2px;">Bespoke Tailoring Brief</p>
+          <h2 id="bespokeModalTitle" class="card-title" style="font-size:1.5rem;">Book Custom Tailoring</h2>
+        </div>
+        <button type="button" class="close-btn" data-close-modal="bespokeModal" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="bespokeForm">
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="field">
+            <label for="bServiceType">Tailoring Request Type</label>
+            <select id="bServiceType">
+              <option value="Signature Style Made-to-Order">Signature Style Made-to-Order</option>
+              <option value="Tailor Selected Atelier Fabric">Tailor Selected Atelier Fabric</option>
+              <option value="Bring My Own Inspo / Fabric">Custom Design / Own Inspo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bStyle">Style / Silhouette</label>
+            <input id="bStyle" type="text" placeholder="e.g. Fitted Ankara Gown with Mesh Sleeves" />
+          </div>
+          <div class="field">
+            <label for="bFabric">Fabric Choice</label>
+            <select id="bFabric"></select>
+          </div>
+          <div class="field">
+            <label for="bEventDate">Event / Needed By Date</label>
+            <input id="bEventDate" type="date" />
+          </div>
+        </div>
+
+        <div class="segmented">
+          <button type="button" id="sizeModeStandard" class="active">Standard UK Size</button>
+          <button type="button" id="sizeModeCustom">Custom Measurements (Inches)</button>
+        </div>
+
+        <div id="standardSizeWrap" class="field" style="margin-bottom:12px;">
+          <label for="bStandardSize">Select UK Size</label>
+          <select id="bStandardSize">
+            <option value="UK 6">UK 6</option>
+            <option value="UK 8">UK 8</option>
+            <option value="UK 10" selected>UK 10</option>
+            <option value="UK 12">UK 12</option>
+            <option value="UK 14">UK 14</option>
+            <option value="UK 16">UK 16</option>
+            <option value="UK 18">UK 18</option>
+            <option value="UK 20">UK 20</option>
+          </select>
+        </div>
+
+        <div id="customMeasureWrap" class="form-grid hidden" style="margin-bottom:12px;">
+          <div class="field"><label for="mBust">Bust (in)</label><input id="mBust" type="text" placeholder="e.g. 36" /></div>
+          <div class="field"><label for="mWaist">Waist (in)</label><input id="mWaist" type="text" placeholder="e.g. 29" /></div>
+          <div class="field"><label for="mHips">Hips (in)</label><input id="mHips" type="text" placeholder="e.g. 41" /></div>
+          <div class="field"><label for="mLength">Full Length (in)</label><input id="mLength" type="text" placeholder="e.g. 58" /></div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="field">
+            <label for="bCustName">Your Name</label>
+            <input id="bCustName" type="text" required placeholder="e.g. Akua Mensah" />
+          </div>
+          <div class="field">
+            <label for="bDelivery">Delivery / Fitting Location</label>
+            <input id="bDelivery" type="text" placeholder="e.g. Sowutuom studio fitting / East Legon delivery" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:14px;">
+          <label for="bNotes">Neckline, Sleeve &amp; Styling Notes</label>
+          <textarea id="bNotes" rows="2" placeholder="Optional details, lining preference, or reference link..."></textarea>
+        </div>
+
+        <div id="bespokePreviewWrap" class="hidden" style="margin-bottom:14px;">
+          <label style="display:block; font-size:0.74rem; font-weight:700; text-transform:uppercase; margin-bottom:6px;">WhatsApp Brief Preview</label>
+          <div id="bespokePreviewBox" class="msg-preview"></div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="submit" class="btn btn-wa">Send Tailoring Brief on WhatsApp</button>
+          <button type="button" id="bespokeAddBagBtn" class="btn btn-outline">Add Estimated Deposit to Bag</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fabric Texture Zoom Lightbox -->
+  <div id="zoomModal" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="zoomTitle">
+    <div class="modal-panel" style="max-width:560px;">
+      <div class="panel-head">
+        <div>
+          <p id="zoomMeta" class="eyebrow" style="margin-bottom:2px;"></p>
+          <h2 id="zoomTitle" class="card-title" style="font-size:1.5rem;"></h2>
+        </div>
+        <button type="button" class="close-btn" data-close-modal="zoomModal" aria-label="Close">&times;</button>
+      </div>
+      <img id="zoomImg" src="" alt="" style="width:100%; aspect-ratio:1/1; object-fit:cover; border:1px solid var(--border); margin-bottom:14px;" />
+      <p id="zoomDesc" class="card-desc" style="margin-bottom:14px;"></p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button type="button" id="zoomTailorBtn" class="btn btn-dark">Tailor This Fabric</button>
+        <button type="button" id="zoomAddFabricBtn" class="btn btn-outline">Add 4 Yards to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Bag Drawer -->
+  <div id="bagDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Your Atelier Bag">
+    <div class="drawer-panel">
+      <div class="panel-head" style="margin-bottom:0;">
+        <div>
+          <p class="eyebrow" style="margin-bottom:2px;">Tailored by Akonwaa</p>
+          <h2 class="card-title" style="font-size:1.5rem;">Your Atelier Bag</h2>
+        </div>
+        <button type="button" class="close-btn" id="closeBagBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <div id="bagItemsList"></div>
+      <div id="bagTotalRow" style="font-weight:700; font-size:1rem; padding-top:8px; border-top:1px solid var(--border);"></div>
+
+      <div class="field">
+        <label for="bagName">Your Name</label>
+        <input id="bagName" type="text" placeholder="e.g. Efua Boateng" />
+      </div>
+      <div class="field">
+        <label for="bagLocation">Delivery Address / Studio Pickup</label>
+        <input id="bagLocation" type="text" placeholder="e.g. Osu, Accra / UK DHL" />
+      </div>
+      <div class="field">
+        <label for="bagDate">Event / Needed By Date (Optional)</label>
+        <input id="bagDate" type="date" />
+      </div>
+
+      <button type="button" id="bagGenerateBtn" class="btn btn-dark">Prepare WhatsApp Order</button>
+
+      <div id="bagSendWrap" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+        <div id="bagPreviewBox" class="msg-preview"></div>
+        <a id="bagWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Open &amp; Send in WhatsApp</a>
+        <button type="button" id="bagCopyBtn" class="btn btn-outline btn-sm">Copy Order Text</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Atelier Button -->
+  <button type="button" id="floatingWaBtn" class="wa-float" aria-label="Chat with Tailored by Akonwaa on WhatsApp">
+    WhatsApp Atelier
+  </button>
+
+  <script src="./whatsapp-handoff.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
