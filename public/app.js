@@ -60,12 +60,13 @@
   }
 
   function updateBagBadge() {
-    var el = document.getElementById('bagCount');
-    if (!el) return;
     var count = state.bag.reduce(function (sum, item) {
       return sum + (item.category === 'fabric' ? 1 : (item.qty || 1));
     }, 0);
-    el.textContent = String(count);
+    var el = document.getElementById('bagCount');
+    if (el) el.textContent = String(count);
+    var bagFloat = document.getElementById('floatingBagBtn');
+    if (bagFloat) bagFloat.classList.toggle('hidden', count === 0);
   }
 
   function addToBag(newItem) {
@@ -131,13 +132,22 @@
       ? '<img src="./assets/logos/logo-stacked-light.png" class="brand-logo brand-logo-stacked" alt="Tailored by Akonwaa" /><img src="./assets/logos/logo-horizontal-light.png" class="brand-logo brand-logo-horizontal" alt="Tailored by Akonwaa" />'
       : '<img src="./assets/logos/logo-horizontal-light.png" class="brand-logo brand-logo-horizontal-always" alt="Tailored by Akonwaa" />';
 
+    var mobileCurrencyHtml = [
+      '<div class="mobile-currency-row" aria-label="Currency Selector">',
+      '  <button type="button" class="currency-btn" data-currency="GHS">GHS ₵</button>',
+      '  <button type="button" class="currency-btn" data-currency="USD">USD $</button>',
+      '  <button type="button" class="currency-btn" data-currency="GBP">GBP £</button>',
+      '</div>'
+    ].join('');
+
     mount.innerHTML = [
       '<header id="siteHeader" class="site-header">',
       '  <div class="container">',
       '    <div class="header-utility">',
       '      <div class="header-left">',
-      '        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false">Menu</button>',
-      '        <button type="button" id="openSearchBtn" class="icon-btn" aria-label="Search collections">Search</button>',
+      '        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">',
+      '          <span></span><span></span><span></span>',
+      '        </button>',
       '      </div>',
       '      <a href="./index.html" class="brand-lockup" aria-label="Tailored by Akonwaa Home">' + headerLogoHtml + '</a>',
       '      <div class="header-right">',
@@ -146,11 +156,10 @@
       '          <button type="button" class="currency-btn" data-currency="USD">USD $</button>',
       '          <button type="button" class="currency-btn" data-currency="GBP">GBP £</button>',
       '        </div>',
-      '        <button type="button" id="openBagBtn" class="icon-btn">Bag (<span id="bagCount">0</span>)</button>',
       '      </div>',
       '    </div>',
       '    <div class="header-nav-row">',
-      '      <nav id="primaryNav" class="nav-links" aria-label="Primary Navigation">' + navHtml + '</nav>',
+      '      <nav id="primaryNav" class="nav-links" aria-label="Primary Navigation">' + navHtml + mobileCurrencyHtml + '</nav>',
       '    </div>',
       '  </div>',
       '</header>'
@@ -238,20 +247,6 @@
     if (!mount) return;
 
     mount.innerHTML = [
-      '<!-- Search Modal -->',
-      '<div id="searchModal" class="backdrop" role="dialog" aria-modal="true" aria-label="Search Collections">',
-      '  <div class="modal-panel" style="max-width:560px;">',
-      '    <div class="panel-head">',
-      '      <div><p class="eyebrow" style="margin-bottom:2px;">Search Atelier</p><h2 class="card-title">Tailoring &amp; Fabrics</h2></div>',
-      '      <button type="button" class="close-btn" data-close-modal="searchModal" aria-label="Close">&times;</button>',
-      '    </div>',
-      '    <div class="field" style="margin-bottom:14px;">',
-      '      <input id="searchInput" type="search" placeholder="Search gown, suit, corset, wax print, satin..." />',
-      '    </div>',
-      '    <div id="searchResults"></div>',
-      '  </div>',
-      '</div>',
-
       '<!-- Bespoke Tailoring Modal -->',
       '<div id="bespokeModal" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="bespokeModalTitle">',
       '  <div class="modal-panel">',
@@ -301,6 +296,7 @@
       '  </div>',
       '</div>',
 
+      '<button type="button" id="floatingBagBtn" class="bag-float hidden" aria-label="Open Atelier Bag">Bag (<span id="bagCount">0</span>)</button>',
       '<button type="button" id="floatingWaBtn" class="wa-float" aria-label="Chat with Tailored by Akonwaa on WhatsApp"><img src="./assets/logos/logo-icon-light.png" class="wa-float-icon" alt="" /><span>WhatsApp Atelier</span></button>'
     ].join('');
   }
@@ -586,53 +582,6 @@
   function openBagDrawer() {
     renderBagDrawer();
     document.getElementById('bagDrawer').classList.add('open');
-  }
-
-  function renderSearchResults(query) {
-    var box = document.getElementById('searchResults');
-    if (!box) return;
-    box.textContent = '';
-    var q = String(query || '').trim().toLowerCase();
-
-    var matches = [];
-    DATA.TAILORING_LOOKS.forEach(function (l) {
-      if (!q || l.name.toLowerCase().indexOf(q) !== -1 || l.categoryLabel.toLowerCase().indexOf(q) !== -1) {
-        matches.push({ title: l.name, sub: 'Tailoring · From ' + fmt(l.priceGhs), href: './tailoring.html' });
-      }
-    });
-    DATA.FABRICS.forEach(function (f) {
-      if (!q || f.name.toLowerCase().indexOf(q) !== -1 || f.typeLabel.toLowerCase().indexOf(q) !== -1 || f.sku.toLowerCase().indexOf(q) !== -1) {
-        matches.push({ title: f.name, sub: f.sku + ' · ' + fmt(f.pricePerYardGhs) + '/yd', href: './fabrics.html' });
-      }
-    });
-
-    if (matches.length === 0) {
-      var empty = document.createElement('p');
-      empty.className = 'card-desc';
-      empty.textContent = 'No matching styles or fabrics found.';
-      box.appendChild(empty);
-      return;
-    }
-
-    matches.slice(0, 6).forEach(function (m) {
-      var row = document.createElement('a');
-      row.href = m.href;
-      row.className = 'bag-row';
-      var left = document.createElement('div');
-      var t = document.createElement('strong');
-      t.textContent = m.title;
-      var s = document.createElement('div');
-      s.className = 'card-desc';
-      s.textContent = m.sub;
-      left.appendChild(t);
-      left.appendChild(s);
-      var arrow = document.createElement('span');
-      arrow.className = 'card-meta';
-      arrow.textContent = 'View →';
-      row.appendChild(left);
-      row.appendChild(arrow);
-      box.appendChild(row);
-    });
   }
 
   /* =========================================================
@@ -1012,10 +961,19 @@
   function wireSharedEvents() {
     var menuBtn = document.getElementById('mobileMenuBtn');
     var nav = document.getElementById('primaryNav');
+    var headerEl = document.getElementById('siteHeader');
     if (menuBtn && nav) {
       menuBtn.addEventListener('click', function () {
         var open = nav.classList.toggle('mobile-open');
+        if (headerEl) headerEl.classList.toggle('menu-open', open);
         menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.remove('mobile-open');
+          if (headerEl) headerEl.classList.remove('menu-open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
       });
     }
 
@@ -1023,7 +981,9 @@
       btn.classList.toggle('active', btn.dataset.currency === state.currency);
       btn.addEventListener('click', function () {
         saveCurrency(btn.dataset.currency);
-        document.querySelectorAll('.currency-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        document.querySelectorAll('.currency-btn').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.currency === state.currency);
+        });
         populateModalFabricSelect();
         renderHomeLatestTab();
         renderTailoringCatalog();
@@ -1032,20 +992,8 @@
       });
     });
 
-    var openSearchBtn = document.getElementById('openSearchBtn');
-    if (openSearchBtn) {
-      openSearchBtn.addEventListener('click', function () {
-        renderSearchResults('');
-        document.getElementById('searchModal').classList.add('open');
-        document.getElementById('searchInput').focus();
-      });
-    }
-    var searchInput = document.getElementById('searchInput');
-    if (searchInput) {
-      searchInput.addEventListener('input', function () { renderSearchResults(searchInput.value); });
-    }
-
-    document.getElementById('openBagBtn').addEventListener('click', openBagDrawer);
+    var floatingBagBtn = document.getElementById('floatingBagBtn');
+    if (floatingBagBtn) floatingBagBtn.addEventListener('click', openBagDrawer);
     document.getElementById('closeBagBtn').addEventListener('click', function () {
       document.getElementById('bagDrawer').classList.remove('open');
     });
