@@ -1,12 +1,30 @@
 {
   "name": "tailored-by-akonwaa",
-  "version": "1.0.0",
-  "description": "Tailored by Akonwaa — Bespoke Tailoring, His & Hers Sets, and Luxury Fabrics storefront with Option 1 (Zero-API wa.me) and Option 2 (Meta Cloud API + Coexistence + 1000/mo Free Guard).",
+  "version": "2.0.0",
+  "description": "Tailored by Akonwaa — Mobile-first Next.js App Router storefront featuring V1 (Runway Depth Lookbook) and V2 (3D Curved Accra Atelier Gallery) with direct WhatsApp concierge.",
   "type": "module",
   "scripts": {
-    "start": "node server.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "legacy:server": "node server.js"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=18.18.0"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2"
   }
 }
