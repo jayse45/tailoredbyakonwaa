@@ -548,14 +548,26 @@ export function V3LiquidAtelier() {
       <section ref={heroRef} className={styles.hero} aria-label="Liquid-Silk Couture Showcase">
         <header className={styles.topbar}>
           <Link href="/" className={styles.brandMark} aria-label={BUSINESS.name}>
-            <Image
-              src="/assets/logos/logo-horizontal-light.png"
-              alt={BUSINESS.name}
-              fill
-              priority
-              sizes="136px"
-              style={{ objectFit: 'contain', objectPosition: 'left center' }}
-            />
+            <span className={styles.logoDesktop}>
+              <Image
+                src="/assets/logos/logo-horizontal-light.png"
+                alt={BUSINESS.name}
+                fill
+                priority
+                sizes="148px"
+                style={{ objectFit: 'contain', objectPosition: 'left center' }}
+              />
+            </span>
+            <span className={styles.logoMobileIcon}>
+              <Image
+                src="/assets/logos/logo-icon-light.png"
+                alt={BUSINESS.name}
+                fill
+                priority
+                sizes="32px"
+                style={{ objectFit: 'contain', objectPosition: 'center' }}
+              />
+            </span>
           </Link>
 
           <div className={styles.topActions}>
@@ -803,7 +815,7 @@ export function V3LiquidAtelier() {
             />
           </div>
           <div>
-            <p className={styles.eyebrow} style={{ color: '#C9B295' }}>
+            <p className={styles.eyebrow} style={{ color: '#D4C1A9' }}>
               Heritage for Two
             </p>
             <h2 className={styles.sectionTitle} style={{ color: '#F5F5F5' }}>

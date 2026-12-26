@@ -81,14 +81,26 @@ export function V1Storefront() {
     <div className={styles.root}>
       <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ''}`}>
         <a href="#runway" className={styles.brandLink} aria-label={BUSINESS.name}>
-          <Image
-            src="/assets/logos/logo-horizontal-dark.png"
-            alt={BUSINESS.name}
-            fill
-            priority
-            sizes="150px"
-            style={{ objectFit: 'contain', objectPosition: 'left center' }}
-          />
+          <span className={styles.brandDesktop} style={{ position: 'relative', width: '100%', height: '100%' }}>
+            <Image
+              src="/assets/logos/logo-horizontal-dark.png"
+              alt={BUSINESS.name}
+              fill
+              priority
+              sizes="154px"
+              style={{ objectFit: 'contain', objectPosition: 'left center' }}
+            />
+          </span>
+          <span className={styles.brandMobileIcon} style={{ position: 'relative', width: '100%', height: '100%' }}>
+            <Image
+              src="/assets/logos/logo-icon-dark.png"
+              alt={BUSINESS.name}
+              fill
+              priority
+              sizes="32px"
+              style={{ objectFit: 'contain', objectPosition: 'center' }}
+            />
+          </span>
         </a>
 
         <nav className={styles.nav} aria-label="Primary">
@@ -126,7 +138,7 @@ export function V1Storefront() {
               setBagOpen(true);
             }}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 8h14l1 13H4Z" />
               <path d="M9 10V6a3 3 0 0 1 6 0v4" />
             </svg>
@@ -145,7 +157,7 @@ export function V1Storefront() {
             aria-label="Open menu"
             onClick={() => setMenuOpen(true)}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 7h16M4 12h16M4 17h16" />
             </svg>
           </button>
@@ -297,7 +309,16 @@ export function V1Storefront() {
 
         {/* Dark Charcoal Accra Atelier Spotlight */}
         <section className={`${styles.section} ${styles.sectionDark}`} id="atelier" data-thread-stop>
-          <div className={`${styles.sectionInner} ${styles.atelierGrid}`}>
+          <div className={styles.atelierWatermark} aria-hidden="true">
+            <Image
+              src="/assets/logos/logo-icon-bronze.png"
+              alt=""
+              fill
+              sizes="240px"
+              style={{ objectFit: 'contain' }}
+            />
+          </div>
+          <div className={`${styles.sectionInner} ${styles.atelierGrid}`} style={{ position: 'relative', zIndex: 1 }}>
             <div className={styles.atelierPair}>
               <div className={styles.atelierFrameTall}>
                 <Image
@@ -322,7 +343,7 @@ export function V1Storefront() {
             </div>
 
             <div>
-              <p className={styles.eyebrow} style={{ color: '#C9B295' }}>
+              <p className={styles.eyebrow} style={{ color: '#D4C1A9' }}>
                 Roman Hills · Sowutuom, Accra
               </p>
               <h2 className={styles.sectionTitle}>
@@ -363,7 +384,7 @@ export function V1Storefront() {
                   href={`https://wa.me/${BUSINESS.phone}?text=Hello%20Tailored%20by%20Akonwaa%2C%20I%27d%20love%20to%20book%20a%20custom%20fitting.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${styles.btn} ${styles.btnBronze}`}
+                  className={`${styles.btn} ${styles.btnLight}`}
                   style={{ minHeight: 46, padding: '0 24px' }}
                 >
                   Chat on WhatsApp →

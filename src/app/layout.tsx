@@ -1,43 +1,21 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, DM_Mono, Newsreader, Oswald, Plus_Jakarta_Sans } from 'next/font/google';
+import { DM_Serif_Display, Plus_Jakarta_Sans } from 'next/font/google';
 import { AtelierProvider } from '@/context/AtelierContext';
 import './globals.css';
 
-const cormorant = Cormorant_Garamond({
+const dmSerif = DM_Serif_Display({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400'],
   style: ['normal', 'italic'],
   display: 'swap',
-  variable: '--font-cormorant'
+  variable: '--font-serif'
 });
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
-  variable: '--font-jakarta'
-});
-
-const dmMono = DM_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  display: 'swap',
-  variable: '--font-mono'
-});
-
-const oswald = Oswald({
-  subsets: ['latin'],
-  weight: ['500', '600'],
-  display: 'swap',
-  variable: '--font-oswald'
-});
-
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-  variable: '--font-newsreader'
+  variable: '--font-sans'
 });
 
 export const viewport: Viewport = {
@@ -55,10 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} ${dmMono.variable} ${oswald.variable} ${newsreader.variable}`}
-    >
+    <html lang="en" className={`${dmSerif.variable} ${jakarta.variable}`}>
       <body>
         <AtelierProvider>{children}</AtelierProvider>
       </body>

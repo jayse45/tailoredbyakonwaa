@@ -143,7 +143,7 @@ export default function HubPage() {
 
       <footer className={styles.footerNote}>
         <span>{BUSINESS.address} · {BUSINESS.displayPhone}</span>
-        <span>Brand Palette: #F5F5F5 · #1A1A1A · #2A2A2A · #8B7355</span>
+        <span>Brand Palette: #F5F5F5 · #E2DFDA · #1A1A1A · #2A2A2A · #8B7355</span>
       </footer>
     </main>
   );

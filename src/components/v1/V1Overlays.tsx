@@ -144,12 +144,12 @@ export function V1Overlays({
       {menuOpen ? (
         <aside className={styles.mobileNavPanel} aria-label="Mobile menu">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div style={{ position: 'relative', height: 28, width: 126 }}>
+            <div style={{ position: 'relative', height: 32, width: 140 }}>
               <Image
                 src="/assets/logos/logo-horizontal-dark.png"
                 alt={BUSINESS.name}
                 fill
-                sizes="126px"
+                sizes="140px"
                 style={{ objectFit: 'contain', objectPosition: 'left center' }}
               />
             </div>
@@ -248,7 +248,7 @@ export function V1Overlays({
                       </div>
                     </div>
                     <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontFamily: 'var(--font-mono), monospace', fontSize: 12 }}>
+                      <div style={{ fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 600, fontVariantNumeric: 'tabular-nums', fontSize: 12 }}>
                         {formatPrice(units * it.priceGhs)}
                       </div>
                       <button
@@ -304,12 +304,12 @@ export function V1Overlays({
             </div>
             <h3
               id="v1ModalTitle"
-              style={{ fontFamily: 'var(--font-cormorant), Georgia, serif', fontSize: 32, fontWeight: 500, margin: '8px 0 4px' }}
+              style={{ fontFamily: 'var(--font-serif), Georgia, serif', fontSize: 32, fontWeight: 400, margin: '8px 0 4px' }}
             >
               {modalMode === 'hishers' ? 'Build Your His & Hers Set' : 'Commission a Piece'}
             </h3>
-            <p style={{ margin: 0, fontSize: 13, color: 'rgba(26,26,26,0.6)' }}>
-              Your brief opens directly in WhatsApp with <strong>{BUSINESS.displayPhone}</strong>—no account required.
+            <p style={{ margin: 0, fontSize: 13.5, color: 'rgba(26,26,26,0.72)' }}>
+              Send your measurements on WhatsApp and Hannabel will guide you—<strong>{BUSINESS.displayPhone}</strong>, no account required.
             </p>
 
             <div className={styles.modalTabs} role="tablist">

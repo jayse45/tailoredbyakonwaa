@@ -8,8 +8,8 @@
   --ink-35: rgba(245, 245, 245, 0.34);
   --ink-15: rgba(245, 245, 245, 0.14);
   --mat: #8B7355;
-  --chip-on: #8B7355;
-  --chip-ink: #F5F5F5;
+  --chip-on: #F5F5F5;
+  --chip-ink: #1A1A1A;
   --pill: #F5F5F5;
   --pill-ink: #1A1A1A;
   --accent: #F5F5F5;
@@ -19,9 +19,9 @@
   --toggle-ink: #1A1A1A;
   --u: min(calc(100vw / 1440), calc(100vh / 900));
   --w: calc(100vw / 1440);
-  --serif: var(--font-newsreader), Georgia, serif;
-  --mono: var(--font-mono), ui-monospace, monospace;
-  --cond: var(--font-oswald), 'Arial Narrow', sans-serif;
+  --serif: var(--font-serif), Georgia, serif;
+  --mono: var(--font-sans), system-ui, sans-serif;
+  --cond: var(--font-serif), Georgia, serif;
 
   position: fixed;
   inset: 0;
@@ -103,11 +103,27 @@
 
 .logo {
   position: relative;
-  height: max(26px, calc(30 * var(--u)));
-  width: max(114px, calc(134 * var(--u)));
+  height: 34px;
+  width: 148px;
+  padding: 0;
+  border: 0;
   flex-shrink: 0;
   display: block;
   margin-right: max(0px, calc(18 * var(--u)));
+}
+
+.logoDesktop {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.logoMobileIcon {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: 100%;
 }
 
 .links {
@@ -225,9 +241,11 @@
   min-width: 17px;
   height: 17px;
   border-radius: 99px;
-  background: var(--mat);
-  color: var(--ink);
+  background: var(--pill);
+  color: var(--pill-ink);
   font-family: var(--mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   display: inline-flex;
   align-items: center;
@@ -1093,9 +1111,17 @@
   }
 
   .logo {
-    height: 24px;
-    width: 106px;
+    height: 32px;
+    width: 32px;
     margin-right: auto;
+  }
+
+  .logoDesktop {
+    display: none;
+  }
+
+  .logoMobileIcon {
+    display: block;
   }
 
   .links,

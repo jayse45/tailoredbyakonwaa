@@ -1,3 +1,14 @@
+:root {
+  --tba-canvas: #F5F5F5;
+  --tba-cream: #FAF8F5;
+  --tba-stone: #E2DFDA;
+  --tba-ink: #1A1A1A;
+  --tba-charcoal: #2A2A2A;
+  --tba-bronze: #8B7355;
+  --tba-bronze-text: #6B573F;
+  --tba-bronze-light: #D4C1A9;
+}
+
 *,
 *::before,
 *::after {
@@ -8,9 +19,11 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: #F5F5F5;
-  color: #1A1A1A;
-  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  background: var(--tba-canvas);
+  color: var(--tba-ink);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -18,7 +31,7 @@ body {
 
 ::selection {
   background: rgba(139, 115, 85, 0.28);
-  color: #1A1A1A;
+  color: var(--tba-ink);
 }
 
 a {
@@ -39,7 +52,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #8B7355;
+  outline: 2px solid var(--tba-bronze);
   outline-offset: 2px;
 }
 

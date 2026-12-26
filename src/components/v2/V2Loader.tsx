@@ -16,7 +16,7 @@ const V2GalleryClient = dynamic(() => import('./V2GalleryClient'), {
         alignItems: 'center',
         justifyContent: 'center',
         gap: 12,
-        fontFamily: 'var(--font-mono), ui-monospace, monospace',
+        fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 600,
         fontSize: 11,
         letterSpacing: '0.16em',
         textTransform: 'uppercase'

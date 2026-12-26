@@ -253,14 +253,26 @@ export function V4LookWall() {
       <header className={styles.header}>
         <div className={styles.leftGroup}>
           <Link href="/" className={styles.brandMark} aria-label={BUSINESS.name}>
-            <Image
-              src="/assets/logos/logo-horizontal-dark.png"
-              alt={BUSINESS.name}
-              fill
-              priority
-              sizes="138px"
-              style={{ objectFit: 'contain', objectPosition: 'left center' }}
-            />
+            <span className={styles.logoDesktop}>
+              <Image
+                src="/assets/logos/logo-horizontal-dark.png"
+                alt={BUSINESS.name}
+                fill
+                priority
+                sizes="148px"
+                style={{ objectFit: 'contain', objectPosition: 'left center' }}
+              />
+            </span>
+            <span className={styles.logoMobileIcon}>
+              <Image
+                src="/assets/logos/logo-icon-dark.png"
+                alt={BUSINESS.name}
+                fill
+                priority
+                sizes="32px"
+                style={{ objectFit: 'contain', objectPosition: 'center' }}
+              />
+            </span>
           </Link>
           <Link href="/" className={styles.backHub}>
             <span>

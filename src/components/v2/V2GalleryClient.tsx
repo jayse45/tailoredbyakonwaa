@@ -349,15 +349,15 @@ export default function V2GalleryClient() {
         const c = labelCanvases[i];
         const x = c.getContext('2d')!;
         x.clearRect(0, 0, c.width, c.height);
-        x.fillStyle = '#C9B295';
-        x.font = '500 30px Georgia, serif';
-        x.fillText(look.categoryLabel, 24, 54);
+        x.fillStyle = '#D4C1A9';
+        x.font = '600 24px "Plus Jakarta Sans", system-ui, sans-serif';
+        x.fillText(look.categoryLabel.toUpperCase(), 24, 54);
         x.fillStyle = '#F5F5F5';
-        x.font = 'italic 400 34px Georgia, serif';
-        const shortTitle = look.name.length > 32 ? `${look.name.slice(0, 31)}…` : look.name;
+        x.font = '400 36px "DM Serif Display", Georgia, serif';
+        const shortTitle = look.name.length > 30 ? `${look.name.slice(0, 29)}…` : look.name;
         x.fillText(shortTitle, 24, 114);
-        x.fillStyle = 'rgba(245,245,245,0.74)';
-        x.font = '400 26px monospace';
+        x.fillStyle = 'rgba(245,245,245,0.82)';
+        x.font = '600 24px "Plus Jakarta Sans", system-ui, sans-serif';
         x.fillText(`${formatPriceRef.current(look.priceGhs)} · BESPOKE`, 24, 174);
         labelTexs[i].needsUpdate = true;
       });
@@ -817,14 +817,26 @@ export default function V2GalleryClient() {
             actionsRef.current?.focusByLookIdx(currentIdx);
           }}
         >
-          <Image
-            src="/assets/logos/logo-horizontal-light.png"
-            alt={BUSINESS.name}
-            fill
-            priority
-            sizes="140px"
-            style={{ objectFit: 'contain', objectPosition: 'left center' }}
-          />
+          <span className={styles.logoDesktop}>
+            <Image
+              src="/assets/logos/logo-horizontal-light.png"
+              alt={BUSINESS.name}
+              fill
+              priority
+              sizes="148px"
+              style={{ objectFit: 'contain', objectPosition: 'left center' }}
+            />
+          </span>
+          <span className={styles.logoMobileIcon}>
+            <Image
+              src="/assets/logos/logo-icon-light.png"
+              alt={BUSINESS.name}
+              fill
+              priority
+              sizes="32px"
+              style={{ objectFit: 'contain', objectPosition: 'center' }}
+            />
+          </span>
         </button>
 
         <nav className={styles.links} aria-label="Sections">
@@ -847,7 +859,7 @@ export default function V2GalleryClient() {
             All 4 ↗
           </Link>
           <button type="button" className={styles.searchBtn} onClick={() => setSearchOpen(true)} aria-label="Search looks">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-4-4" />
             </svg>
@@ -864,12 +876,12 @@ export default function V2GalleryClient() {
             className={`${styles.iconBtn} ${styles.desktopOnlyIcon}`}
             aria-label="WhatsApp Concierge"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z" />
             </svg>
           </a>
           <button type="button" className={styles.iconBtn} onClick={() => setBagOpen(true)} aria-label="Atelier Bag">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 8h14l1 13H6L5 8z" />
               <path d="M9 8V6a3 3 0 0 1 6 0v2" />
             </svg>
@@ -884,7 +896,7 @@ export default function V2GalleryClient() {
         <div className={`${styles.veil} ${loaded ? styles.veilGone : ''}`} />
         {webglFailed ? (
           <div className={styles.webglFallback}>
-            <h2 style={{ fontFamily: 'var(--font-oswald), sans-serif', fontSize: 30 }}>EXPLORE THE COLLECTION</h2>
+            <h2 style={{ fontFamily: 'var(--font-serif), Georgia, serif', fontWeight: 400, fontSize: 32 }}>Explore the Collection</h2>
             <p style={{ color: 'rgba(245,245,245,0.68)', maxWidth: 380 }}>
               3D WebGL is unavailable on this device. Browse all 9 bespoke silhouettes in catalog view.
             </p>
@@ -907,7 +919,7 @@ export default function V2GalleryClient() {
               actionsRef.current?.stepPrint(-1);
             }}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5m6-6-6 6 6 6" />
             </svg>
           </button>
@@ -920,7 +932,7 @@ export default function V2GalleryClient() {
               actionsRef.current?.stepPrint(1);
             }}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14m-6-6 6 6-6 6" />
             </svg>
           </button>
@@ -1016,7 +1028,7 @@ export default function V2GalleryClient() {
                     aria-label="Save look"
                     onClick={() => setSaved((prev) => ({ ...prev, [currentIdx]: !prev[currentIdx] }))}
                   >
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill={saved[currentIdx] ? '#8B7355' : 'none'} stroke="currentColor" strokeWidth="1.6">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill={saved[currentIdx] ? '#8B7355' : 'none'} stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M6 3h12v18l-6-4-6 4V3z" />
                     </svg>
                   </button>
@@ -1215,7 +1227,7 @@ export default function V2GalleryClient() {
           <div className={styles.lwrap}>
             <div className={styles.lhead}>
               <div>
-                <p style={{ fontFamily: 'var(--font-mono), monospace', fontSize: 11, letterSpacing: '0.16em', color: '#C9B295', marginBottom: 8 }}>
+                <p style={{ fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 600, fontVariantNumeric: 'tabular-nums', fontSize: 11, letterSpacing: '0.16em', color: '#C9B295', marginBottom: 8 }}>
                   TAILORED BY AKONWAA · ARCHIVE
                 </p>
                 <h2>ALL 9 BESPOKE SILHOUETTES</h2>
@@ -1366,7 +1378,7 @@ export default function V2GalleryClient() {
                     </span>
                     <div>
                       <div style={{ fontSize: 15 }}>{look.name}</div>
-                      <div style={{ fontFamily: 'var(--font-mono), monospace', fontSize: 11, color: '#C9B295' }}>
+                      <div style={{ fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 600, fontVariantNumeric: 'tabular-nums', fontSize: 11, color: '#C9B295' }}>
                         {look.categoryLabel} · {formatPrice(look.priceGhs)}
                       </div>
                     </div>
@@ -1391,7 +1403,7 @@ export default function V2GalleryClient() {
             <p style={{ fontSize: 15, lineHeight: 1.65, color: 'rgba(245,245,245,0.72)', marginBottom: 18 }}>
               Founded by <strong style={{ color: '#F5F5F5' }}>{BUSINESS.founder}</strong>, {BUSINESS.name} creates made-to-measure occasionwear, executive suiting, His &amp; Hers couple sets, and curated African textiles from our studio in <strong style={{ color: '#F5F5F5' }}>{BUSINESS.address}</strong>.
             </p>
-            <div style={{ display: 'grid', gap: 8, borderTop: '1px solid rgba(245,245,245,0.14)', paddingTop: 14, fontFamily: 'var(--font-mono), monospace', fontSize: 11.5, color: 'rgba(245,245,245,0.72)' }}>
+            <div style={{ display: 'grid', gap: 8, borderTop: '1px solid rgba(245,245,245,0.14)', paddingTop: 14, fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 600, fontVariantNumeric: 'tabular-nums', fontSize: 11.5, color: 'rgba(245,245,245,0.72)' }}>
               <div><strong style={{ color: '#F5F5F5' }}>WhatsApp:</strong> {BUSINESS.displayPhone}</div>
               <div><strong style={{ color: '#F5F5F5' }}>Instagram:</strong> @tailoredbyakonwaa</div>
               <div><strong style={{ color: '#F5F5F5' }}>Delivery:</strong> Accra Courier &amp; Worldwide DHL Express</div>

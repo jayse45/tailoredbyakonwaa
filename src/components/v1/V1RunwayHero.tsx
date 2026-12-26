@@ -369,12 +369,12 @@ export function V1RunwayHero({ onCommissionLook, onToast, onOpenBag }: V1RunwayH
         </div>
         <div className={styles.mobileArrows}>
           <button type="button" className={styles.stageArrow} onClick={() => stepLook(-1)} aria-label="Previous look">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5m6-6-6 6 6 6" />
             </svg>
           </button>
           <button type="button" className={styles.stageArrow} onClick={() => stepLook(1)} aria-label="Next look">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14m-6-6 6 6-6 6" />
             </svg>
           </button>
@@ -456,12 +456,12 @@ export function V1RunwayHero({ onCommissionLook, onToast, onOpenBag }: V1RunwayH
 
         <div className={styles.stageControls}>
           <button type="button" className={styles.stageArrow} onClick={() => stepLook(-1)} aria-label="Previous look">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5m6-6-6 6 6 6" />
             </svg>
           </button>
           <button type="button" className={styles.stageArrow} onClick={() => stepLook(1)} aria-label="Next look">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14m-6-6 6 6-6 6" />
             </svg>
           </button>
