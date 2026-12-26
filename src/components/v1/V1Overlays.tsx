@@ -138,7 +138,7 @@ export function V1Overlays({
   if (!anyOpen) return null;
 
   return (
-    <>
+    <div className={styles.overlayScope} style={{ color: '#1A1A1A' }}>
       <div className={styles.backdrop} onClick={onCloseAll} aria-hidden="true" />
 
       {menuOpen ? (
@@ -163,8 +163,17 @@ export function V1Overlays({
             <a href="#hishers" onClick={onCloseAll}>His &amp; Hers</a>
             <a href="#fabrics" onClick={onCloseAll}>Fabrics</a>
             <a href="#atelier" onClick={onCloseAll}>The Atelier</a>
-            <Link href="/v2" style={{ color: '#8B7355' }} onClick={onCloseAll}>
+            <Link href="/" style={{ color: '#8B7355' }} onClick={onCloseAll}>
+              All 4 Previews →
+            </Link>
+            <Link href="/v2" onClick={onCloseAll}>
               V2 · 3D Walk-In →
+            </Link>
+            <Link href="/v3" onClick={onCloseAll}>
+              V3 · Liquid Silk →
+            </Link>
+            <Link href="/v4" onClick={onCloseAll}>
+              V4 · Lookbook Wall →
             </Link>
           </nav>
           <div style={{ marginTop: 'auto', display: 'grid', gap: 10 }}>
@@ -455,6 +464,6 @@ export function V1Overlays({
           </div>
         </div>
       ) : null}
-    </>
+    </div>
   );
 }

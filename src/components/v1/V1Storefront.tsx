@@ -6,6 +6,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useAtelier } from '@/context/AtelierContext';
 import { BUSINESS, FABRICS, HERO_CAMPAIGNS, LookCategory, LOOKS, REVIEWS } from '@/lib/catalog';
 import { CURRENCY_ORDER } from '@/lib/whatsapp';
+import { BronzeThread } from './BronzeThread';
 import { V1Overlays } from './V1Overlays';
 import { V1RunwayHero } from './V1RunwayHero';
 import styles from './v1.module.css';
@@ -35,6 +36,7 @@ export function V1Storefront() {
   const [initialFabricId, setInitialFabricId] = useState(FABRICS[0].id);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mainRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -110,9 +112,9 @@ export function V1Storefront() {
               </button>
             ))}
           </div>
-          <Link href="/v2" className={styles.switchPill}>
+          <Link href="/" className={styles.switchPill}>
             <span className={styles.dot} />
-            V2 · 3D Walk-In
+            All 4 Previews
           </Link>
           <button
             type="button"
@@ -150,14 +152,15 @@ export function V1Storefront() {
         </div>
       </header>
 
-      <main>
+      <main ref={mainRef} style={{ position: 'relative' }}>
+        <BronzeThread containerRef={mainRef} />
         <V1RunwayHero
           onCommissionLook={(lookId, fabId) => openModal('bespoke', lookId, fabId)}
           onToast={showToast}
           onOpenBag={() => setBagOpen(true)}
         />
 
-        <div className={styles.trustBar} aria-label="Atelier guarantees">
+        <div className={styles.trustBar} data-thread-stop aria-label="Atelier guarantees">
           <span>7–14 Day Bespoke Craft</span>
           <span className={styles.sep} aria-hidden="true">·</span>
           <span>Zero-Alteration Fit Guarantee</span>
@@ -168,7 +171,7 @@ export function V1Storefront() {
         </div>
 
         {/* Campaigns: 16:9 negative-space banners on desktop, unobstructed stacked image+copy on mobile */}
-        <section className={styles.campaigns} aria-label="Featured Campaigns">
+        <section className={styles.campaigns} data-thread-stop aria-label="Featured Campaigns">
           {HERO_CAMPAIGNS.map((camp) => (
             <article
               key={camp.id}
@@ -211,7 +214,7 @@ export function V1Storefront() {
         </section>
 
         {/* Full 9-Look Collection */}
-        <section className={styles.section} id="collections">
+        <section className={styles.section} id="collections" data-thread-stop>
           <div className={styles.sectionInner}>
             <div className={styles.sectionHead}>
               <div>
@@ -293,7 +296,7 @@ export function V1Storefront() {
         </section>
 
         {/* Dark Charcoal Accra Atelier Spotlight */}
-        <section className={`${styles.section} ${styles.sectionDark}`} id="atelier">
+        <section className={`${styles.section} ${styles.sectionDark}`} id="atelier" data-thread-stop>
           <div className={`${styles.sectionInner} ${styles.atelierGrid}`}>
             <div className={styles.atelierPair}>
               <div className={styles.atelierFrameTall}>
@@ -378,7 +381,7 @@ export function V1Storefront() {
         </section>
 
         {/* Fabrics Vault */}
-        <section className={styles.section} id="fabrics">
+        <section className={styles.section} id="fabrics" data-thread-stop>
           <div className={styles.sectionInner}>
             <div className={styles.sectionHead}>
               <div>
@@ -466,7 +469,7 @@ export function V1Storefront() {
         </section>
 
         {/* Reviews */}
-        <section className={`${styles.section} ${styles.sectionWhite}`}>
+        <section className={`${styles.section} ${styles.sectionWhite}`} data-thread-stop>
           <div className={styles.sectionInner}>
             <div className={styles.sectionHead}>
               <div>
@@ -521,7 +524,10 @@ export function V1Storefront() {
               <li><a href="#runway">Runway Lookbook</a></li>
               <li><a href="#collections">All 9 Signatures</a></li>
               <li><a href="#fabrics">Fabrics by the Yard</a></li>
-              <li><Link href="/v2">Switch to V2 · 3D Walk-In</Link></li>
+              <li><Link href="/v2">V2 · 3D Walk-In Gallery</Link></li>
+              <li><Link href="/v3">V3 · Liquid-Silk Editorial</Link></li>
+              <li><Link href="/v4">V4 · Infinite Lookbook Wall</Link></li>
+              <li><Link href="/">All 4 Previews Hub</Link></li>
             </ul>
           </div>
           <div className={styles.footerCol}>
@@ -552,7 +558,7 @@ export function V1Storefront() {
         </div>
         <div className={styles.footerBottom}>
           <span>© 2026 {BUSINESS.name} · {BUSINESS.founder}</span>
-          <span>Version 1 · Next.js Mobile-First Runway</span>
+          <span>Version 1 · Runway Depth + Bronze Thread</span>
         </div>
       </footer>
 

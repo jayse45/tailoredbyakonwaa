@@ -837,14 +837,14 @@ export default function V2GalleryClient() {
           <button type="button" onClick={() => setAtelierOpen(true)}>
             Atelier
           </button>
-          <Link href="/v1" className={styles.v1Link}>
-            V1 Runway ↗
+          <Link href="/" className={styles.v1Link}>
+            All 4 Previews ↗
           </Link>
         </nav>
 
         <div className={styles.navRight}>
-          <Link href="/v1" className={styles.mobileV1Pill}>
-            V1 ↗
+          <Link href="/" className={styles.mobileV1Pill}>
+            All 4 ↗
           </Link>
           <button type="button" className={styles.searchBtn} onClick={() => setSearchOpen(true)} aria-label="Search looks">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2">

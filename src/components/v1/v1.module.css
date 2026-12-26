@@ -1,8 +1,5 @@
-.root {
-  background: #F5F5F5;
-  color: #1A1A1A;
-  min-height: 100svh;
-  overflow-x: clip;
+.root,
+.overlayScope {
   --bg: #F5F5F5;
   --cream: #FAF8F5;
   --white: #FFFFFF;
@@ -18,6 +15,13 @@
   --serif: var(--font-cormorant), Georgia, serif;
   --sans: var(--font-jakarta), system-ui, sans-serif;
   --mono: var(--font-mono), ui-monospace, monospace;
+}
+
+.root {
+  background: #F5F5F5;
+  color: #1A1A1A;
+  min-height: 100svh;
+  overflow-x: clip;
   --header-h: 68px;
 }
 
