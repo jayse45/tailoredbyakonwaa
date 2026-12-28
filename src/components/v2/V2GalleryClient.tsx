@@ -840,23 +840,24 @@ export default function V2GalleryClient() {
         </button>
 
         <nav className={styles.links} aria-label="Sections">
-          <button type="button" onClick={() => actionsRef.current?.focusByLookIdx(currentIdx)}>
-            Gallery
-          </button>
+          <Link href="/">Home</Link>
+          <Link href="/tailoring">Tailoring</Link>
+          <Link href="/fabrics">Fabrics</Link>
+          <Link href="/his-and-hers">His &amp; Hers</Link>
           <button type="button" onClick={() => setMode('list')}>
             Collection
           </button>
           <button type="button" onClick={() => setAtelierOpen(true)}>
             Atelier
           </button>
-          <Link href="/" className={styles.v1Link}>
-            All 4 Previews ↗
+          <Link href="/book" className={styles.v1Link}>
+            Book ↗
           </Link>
         </nav>
 
         <div className={styles.navRight}>
           <Link href="/" className={styles.mobileV1Pill}>
-            All 4 ↗
+            Home ↗
           </Link>
           <button type="button" className={styles.searchBtn} onClick={() => setSearchOpen(true)} aria-label="Search looks">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">

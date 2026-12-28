@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { BagItem, CURRENCY_ORDER, CurrencyCode, formatCurrency } from '@/lib/whatsapp';
 
 const BAG_KEY = 'tba_atelier_bag_v3';
@@ -17,6 +17,10 @@ interface AtelierContextValue {
   addToBag: (item: BagItem) => void;
   updateBagQty: (index: number, delta: number) => void;
   removeBagItem: (index: number) => void;
+  bagOpen: boolean;
+  setBagOpen: (open: boolean) => void;
+  toastMsg: string | null;
+  showToast: (msg: string) => void;
   hydrated: boolean;
 }
 
@@ -25,7 +29,22 @@ const AtelierContext = createContext<AtelierContextValue | null>(null);
 export function AtelierProvider({ children }: { children: React.ReactNode }) {
   const [currency, setCurrencyState] = useState<CurrencyCode>('GHS');
   const [bag, setBag] = useState<BagItem[]>([]);
+  const [bagOpen, setBagOpen] = useState(false);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const showToast = useCallback((msg: string) => {
+    setToastMsg(msg);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToastMsg(null), 2400);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -175,9 +194,28 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
       addToBag,
       updateBagQty,
       removeBagItem,
+      bagOpen,
+      setBagOpen,
+      toastMsg,
+      showToast,
       hydrated
     }),
-    [currency, setCurrency, cycleCurrency, formatPrice, bag, bagCount, bagTotalGhs, addToBag, updateBagQty, removeBagItem, hydrated]
+    [
+      currency,
+      setCurrency,
+      cycleCurrency,
+      formatPrice,
+      bag,
+      bagCount,
+      bagTotalGhs,
+      addToBag,
+      updateBagQty,
+      removeBagItem,
+      bagOpen,
+      toastMsg,
+      showToast,
+      hydrated
+    ]
   );
 
   return <AtelierContext.Provider value={value}>{children}</AtelierContext.Provider>;

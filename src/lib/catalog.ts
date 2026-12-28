@@ -22,10 +22,21 @@ export interface FabricItem {
   name: string;
   type: 'wax' | 'satin' | 'suiting' | 'kente';
   typeLabel: string;
+  color: 'terracotta' | 'cobalt' | 'bronze';
   pricePerYardGhs: number;
   composition: string;
   image: string;
   description: string;
+}
+
+export interface JournalPost {
+  title: string;
+  date: string;
+  image: string;
+  excerpt: string;
+  ctaLabel: string;
+  href: string;
+  objectPosition: string;
 }
 
 export interface CampaignBanner {
@@ -234,6 +245,7 @@ export const FABRICS: FabricItem[] = [
     name: 'Sunburst Terracotta Wax Print',
     type: 'wax',
     typeLabel: 'Wax Print / Ankara',
+    color: 'terracotta',
     pricePerYardGhs: 95,
     composition: '100% Combed Cotton · 45" Width',
     image: '/assets/images/fabric-sunburst-wax.png',
@@ -245,6 +257,7 @@ export const FABRICS: FabricItem[] = [
     name: 'Royal Cobalt & Obsidian Wax Print',
     type: 'wax',
     typeLabel: 'Wax Print / Ankara',
+    color: 'cobalt',
     pricePerYardGhs: 95,
     composition: '100% Combed Cotton · 45" Width',
     image: '/assets/images/fabric-cobalt-wax.png',
@@ -256,6 +269,7 @@ export const FABRICS: FabricItem[] = [
     name: 'Espresso Duchess Satin & Woven Trim',
     type: 'satin',
     typeLabel: 'Satin & Silk',
+    color: 'bronze',
     pricePerYardGhs: 110,
     composition: 'Heavyweight Bridal Satin · 60" Width',
     image: '/assets/images/fabric-bronze-satin.png',
@@ -267,6 +281,7 @@ export const FABRICS: FabricItem[] = [
     name: 'Ochre & Espresso Medallion Wax',
     type: 'wax',
     typeLabel: 'Wax Print / Ankara',
+    color: 'terracotta',
     pricePerYardGhs: 100,
     composition: '100% Fine Wax Cotton · 45" Width',
     image: '/assets/images/fabric-sunburst-alt.png',
@@ -278,6 +293,7 @@ export const FABRICS: FabricItem[] = [
     name: 'Midnight Twill Tailoring Suiting',
     type: 'suiting',
     typeLabel: 'Suiting & Lace',
+    color: 'cobalt',
     pricePerYardGhs: 120,
     composition: 'Breathable Wool-Blend Twill · 60" Width',
     image: '/assets/images/fabric-cobalt-wax.png',
@@ -289,10 +305,44 @@ export const FABRICS: FabricItem[] = [
     name: 'Ivory & Bronze Woven Kente Accent',
     type: 'kente',
     typeLabel: 'Kente & Woven',
+    color: 'bronze',
     pricePerYardGhs: 145,
     composition: 'Handwoven Cotton-Rayon Strip',
     image: '/assets/images/fabric-bronze-satin.png',
     description: 'Ceremonial woven trim suited for graduation stoles, corset bodices, and traditional engagement pairings.'
+  }
+];
+
+export const JOURNAL_POSTS: JournalPost[] = [
+  {
+    title: 'How to Choose the Right Yardage for Bespoke & His & Hers Sets',
+    date: 'November 24, 2026',
+    image: '/assets/images/fabric-sunburst-wax.png',
+    excerpt:
+      'From 2-yard fitted bodices to 6-yard full-length gowns and coordinated couple ensembles—our Sowutuom atelier yardage chart ensures you never run short.',
+    ctaLabel: 'Explore Yardage Guide →',
+    href: '/fabrics#yardage-guide',
+    objectPosition: '50% 50%'
+  },
+  {
+    title: 'Inside Our 7–14 Day Made-to-Order Fitting Flow in Accra & Worldwide',
+    date: 'November 12, 2026',
+    image: '/assets/editorial/look-teal-corset.jpg',
+    excerpt:
+      'Whether you visit Roman Hills, Sowutuom in person or order from London or New York via WhatsApp, here is how we guarantee a zero-alteration fit.',
+    ctaLabel: 'Read the Process →',
+    href: '/about#process',
+    objectPosition: '50% 10%'
+  },
+  {
+    title: 'Executive Tailoring: Dressing Boldly in Tropical Climate Suiting',
+    date: 'October 29, 2026',
+    image: '/assets/editorial/look-apricot-suit.jpg',
+    excerpt:
+      'Discover how breathable linings, structured canvas shoulders, and crisp waist darts make bespoke suiting effortless from morning boardrooms to evening events.',
+    ctaLabel: 'Shop Tailoring →',
+    href: '/tailoring',
+    objectPosition: '50% 10%'
   }
 ];
 
