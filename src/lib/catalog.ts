@@ -329,7 +329,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
     date: 'November 12, 2026',
     image: '/assets/editorial/look-teal-corset.jpg',
     excerpt:
-      'Whether you visit Roman Hills, Sowutuom in person or order from London or New York via WhatsApp, here is how we guarantee a zero-alteration fit.',
+      'Whether you visit Roman Hills, Sowutuom in person or order from London or New York via WhatsApp, here is how we deliver a complimentary pre-pickup fitting in Accra or guided WhatsApp fit verification abroad.',
     ctaLabel: 'Read the Process →',
     href: '/about#process',
     objectPosition: '50% 10%'

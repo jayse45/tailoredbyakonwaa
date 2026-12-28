@@ -142,7 +142,7 @@ export function formatBespokeRequestMessage(options: {
   if (options.customerName?.trim()) lines.push(`*Client Name:* ${options.customerName.trim()}`);
   if (options.deliveryLocation?.trim()) lines.push(`*Delivery / Fitting:* ${options.deliveryLocation.trim()}`);
   if (options.note?.trim()) lines.push(`*Design Notes:* ${options.note.trim()}`);
-  lines.push('', 'Looking forward to confirming my fitting & deposit!');
+  lines.push('', 'Looking forward to confirming my slot availability, fitting, and 50% deposit!');
 
   return lines.join('\n');
 }

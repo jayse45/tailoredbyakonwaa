@@ -1187,8 +1187,8 @@ export default function V2GalleryClient() {
                 <div className={styles.acc}>
                   {[
                     {
-                      title: 'Sizing & Fit Guarantee',
-                      body: "Every Tailored by Akonwaa piece is drafted to your individual measurements—never mass-graded. Visit Roman Hills, Sowutuom in person or follow Hannabel's 3-minute WhatsApp measurement guide for a zero-alteration fit."
+                      title: 'Sizing, Deposit & Fitting Assurance',
+                      body: 'Every Tailored by Akonwaa piece is drafted to your individual measurements. A 50% deposit locks your slot, and every Accra commission includes 1 complimentary in-studio fitting & adjustment before pickup (with guided WhatsApp measurement verification for diaspora clients).'
                     },
                     {
                       title: '7–14 Day Craft & Worldwide Delivery',

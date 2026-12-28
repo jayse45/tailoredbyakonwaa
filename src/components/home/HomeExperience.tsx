@@ -28,13 +28,13 @@ export function HomeExperience() {
       <LiquidSilkHero />
 
       <div className={styles.trustBar} aria-label="Atelier guarantees">
-        <span>7–14 Day Bespoke Craft</span>
+        <span>Limited Monthly Bespoke Slots</span>
         <span className={styles.trustSep} aria-hidden="true">·</span>
-        <span>Zero-Alteration Fit Guarantee</span>
+        <span>50% Deposit Locks Your Date</span>
         <span className={styles.trustSep} aria-hidden="true">·</span>
-        <span>Roman Hills, Sowutuom</span>
+        <span>Complimentary Pre-Pickup Fitting</span>
         <span className={styles.trustSep} aria-hidden="true">·</span>
-        <span>Worldwide DHL Express</span>
+        <span>Accra &amp; Worldwide DHL</span>
       </div>
 
       {/* Signature Tailoring Preview */}
@@ -71,7 +71,7 @@ export function HomeExperience() {
                 <div className={styles.cardBody}>
                   <p className={styles.cat}>{look.categoryLabel}</p>
                   <h3 className={styles.cardTitle}>{look.name}</h3>
-                  <div className={styles.price}>{formatPrice(look.priceGhs)}</div>
+                  <div className={styles.price}>From {formatPrice(look.priceGhs)}</div>
                   <div className={styles.cardBtns}>
                     <Link href={`/book?look=${look.id}`} className={styles.btnPrimary}>
                       Book This Fit
@@ -235,7 +235,7 @@ export function HomeExperience() {
                 His &amp; Hers <em>Bespoke Sets</em>
               </h2>
               <p className={`${styles.sub} ${styles.subDark}`} style={{ marginBottom: 22 }}>
-                Coordinated ensembles cut from one shared textile for weddings, thanksgivings, and traditional engagements.
+                Coordinated ensembles cut from one shared textile (from {formatPrice(1450)} per couple)—with 1 complimentary Sowutuom fitting before pickup.
               </p>
               <div>
                 <Link href="/his-and-hers" className={styles.btnLight}>

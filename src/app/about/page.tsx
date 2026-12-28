@@ -74,14 +74,14 @@ export default function AboutPage() {
               <div className={styles.stepNum}>02</div>
               <h3 className={styles.cardTitle}>Fit &amp; Measurements via WhatsApp</h3>
               <p className={styles.cardDesc} style={{ margin: 0 }}>
-                Send your brief directly to Hannabel ({BUSINESS.displayPhone}) to schedule an in-studio fitting or send custom inches from abroad.
+                Send your brief directly to Hannabel ({BUSINESS.displayPhone}) to schedule an in-studio fitting or share custom inches from abroad. A 50% deposit locks your monthly bespoke slot.
               </p>
             </div>
             <div className={`${styles.infoCard} ${styles.creamCard}`}>
               <div className={styles.stepNum}>03</div>
               <h3 className={styles.cardTitle}>Sewn in 7–14 Days</h3>
               <p className={styles.cardDesc} style={{ margin: 0 }}>
-                Cut, boned, lined, and pressed inside our Accra studio with Accra dispatch, studio pickup, or tracked international DHL courier.
+                Cut, boned, lined, and pressed inside our Accra studio—includes 1 complimentary in-studio fitting &amp; adjustment before pickup, plus Accra dispatch or tracked international DHL courier.
               </p>
             </div>
           </div>

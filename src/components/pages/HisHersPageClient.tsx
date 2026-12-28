@@ -64,7 +64,7 @@ export function HisHersPageClient() {
               His &amp; Hers <em>Bespoke Studio</em>
             </h1>
             <p className={styles.pageLead}>
-              Pair one shared luxury textile across her sculpted silhouette and his tailored shirt &amp; trousers—built for weddings, church thanksgivings, and traditional engagements.
+              Pair one shared luxury textile across her sculpted silhouette and his tailored shirt &amp; trousers (from {formatPrice(COUPLE_LOOK.priceGhs)} per couple)—with 50% deposit booking and 1 complimentary fitting before pickup.
             </p>
           </div>
         </div>

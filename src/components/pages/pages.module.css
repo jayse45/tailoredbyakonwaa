@@ -660,6 +660,40 @@
   padding: clamp(20px, 4vw, 40px);
 }
 
+.assuranceStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #F5F5F5;
+  border: 1px solid #E2DFDA;
+}
+
+.assuranceItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.assuranceLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8B7355;
+  margin: 0;
+}
+
+.assuranceDesc {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(26, 26, 26, 0.78);
+  margin: 0;
+}
+
 .segmented {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -720,7 +754,8 @@
   .grid4,
   .grid2,
   .formGrid,
-  .lookBottomPair {
+  .lookBottomPair,
+  .assuranceStrip {
     grid-template-columns: 1fr;
   }
 

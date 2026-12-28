@@ -97,7 +97,7 @@ export function BookPageClient() {
               Book Custom <em>Tailoring</em>
             </h1>
             <p className={styles.pageLead}>
-              Send your preferred silhouette, fabric choice, event date, and UK size or custom inches—Hannabel will guide you directly on WhatsApp ({BUSINESS.displayPhone}).
+              Send your preferred silhouette, fabric choice, event date, and UK size or custom inches. A 50% deposit locks your custom slot, including 1 complimentary Sowutuom fitting before pickup.
             </p>
           </div>
         </div>
@@ -106,6 +106,27 @@ export function BookPageClient() {
       <section className={styles.section}>
         <div className={styles.inner}>
           <form className={styles.bookCard} onSubmit={handleSubmit}>
+            <div className={styles.assuranceStrip} aria-label="Booking terms and fitting assurance">
+              <div className={styles.assuranceItem}>
+                <p className={styles.assuranceLabel}>Limited Monthly Slots</p>
+                <p className={styles.assuranceDesc}>
+                  Select bespoke commissions accepted each month to protect couture finishing.
+                </p>
+              </div>
+              <div className={styles.assuranceItem}>
+                <p className={styles.assuranceLabel}>50% Deposit to Reserve</p>
+                <p className={styles.assuranceDesc}>
+                  Locks your fabric, date, and 7–14 day sewing window via WhatsApp.
+                </p>
+              </div>
+              <div className={styles.assuranceItem}>
+                <p className={styles.assuranceLabel}>Complimentary Pre-Pickup Fitting</p>
+                <p className={styles.assuranceDesc}>
+                  Includes one free in-studio fitting &amp; adjustment at Roman Hills, Sowutuom.
+                </p>
+              </div>
+            </div>
+
             <div className={styles.formGrid}>
               <div className={styles.field}>
                 <label htmlFor="bpService">Service Type</label>

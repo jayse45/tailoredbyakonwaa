@@ -99,7 +99,7 @@ export function TailoringPageClient() {
                   <p className={styles.cat}>{look.categoryLabel}</p>
                   <h2 className={styles.cardTitle}>{look.name}</h2>
                   <p className={styles.cardDesc}>{look.description}</p>
-                  <div className={styles.price}>{formatPrice(look.priceGhs)}</div>
+                  <div className={styles.price}>From {formatPrice(look.priceGhs)}</div>
                   <div className={styles.cardActions}>
                     <Link href={`/book?look=${look.id}`} className={styles.btnPrimary}>
                       Book This Fit

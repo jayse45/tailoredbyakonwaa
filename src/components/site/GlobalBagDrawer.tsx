@@ -159,6 +159,17 @@ export function GlobalBagDrawer() {
                 <span>Estimated Total</span>
                 <strong>{formatPrice(bagTotalGhs)}</strong>
               </div>
+              <p
+                style={{
+                  margin: '0 0 10px',
+                  fontSize: 12,
+                  lineHeight: 1.45,
+                  color: 'rgba(26, 26, 26, 0.65)',
+                  textAlign: 'center'
+                }}
+              >
+                50% deposit locks your custom slot · 1 complimentary pre-pickup fitting in Accra
+              </p>
               <button type="button" className={styles.drawerBtnPrimary} onClick={handleCheckout}>
                 Send Order on WhatsApp →
               </button>
