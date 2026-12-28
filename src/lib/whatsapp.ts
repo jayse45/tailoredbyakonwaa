@@ -1,3 +1,5 @@
+import { getAttributionTag } from './tracking';
+
 export type CurrencyCode = 'GHS' | 'USD' | 'GBP';
 
 export interface CurrencyConfig {
@@ -188,7 +190,11 @@ export function formatQuickEnquiryMessage(options: {
 
 export function buildWaLink(phoneNumber: string, message: string): string {
   const digits = sanitizePhone(phoneNumber);
+  const refTag = getAttributionTag();
+  const fullMessage = refTag && !message.includes('[Ref:') ? `${message}\n\n${refTag}` : message;
   const text =
-    message.length > MAX_MESSAGE_CHARS ? `${message.slice(0, MAX_MESSAGE_CHARS - 26)}\n... (message truncated)` : message;
+    fullMessage.length > MAX_MESSAGE_CHARS
+      ? `${fullMessage.slice(0, MAX_MESSAGE_CHARS - 26)}\n... (message truncated)`
+      : fullMessage;
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
 }

@@ -101,9 +101,12 @@ export function TailoringPageClient() {
                   <p className={styles.cardDesc}>{look.description}</p>
                   <div className={styles.price}>{formatPrice(look.priceGhs)}</div>
                   <div className={styles.cardActions}>
+                    <Link href={`/book?look=${look.id}`} className={styles.btnPrimary}>
+                      Book This Fit
+                    </Link>
                     <button
                       type="button"
-                      className={styles.btnPrimary}
+                      className={styles.btnOutline}
                       onClick={() => {
                         addToBag({
                           id: look.id,
@@ -120,9 +123,6 @@ export function TailoringPageClient() {
                     >
                       Add to Bag
                     </button>
-                    <Link href={`/book?look=${look.id}`} className={styles.btnOutline}>
-                      Custom Fit
-                    </Link>
                   </div>
                 </div>
               </article>

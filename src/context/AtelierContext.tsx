@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { trackMetaEvent } from '@/lib/tracking';
 import { BagItem, CURRENCY_ORDER, CurrencyCode, formatCurrency } from '@/lib/whatsapp';
 
 const BAG_KEY = 'tba_atelier_bag_v3';
@@ -101,6 +102,14 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
 
   const addToBag = useCallback(
     (incoming: BagItem) => {
+      const units = incoming.category === 'fabric' ? incoming.yards ?? incoming.qty ?? 2 : incoming.qty;
+      trackMetaEvent('AddToCart', {
+        content_name: incoming.name,
+        content_category: incoming.category,
+        value: Number(incoming.priceGhs || 0) * units,
+        currency: 'GHS'
+      });
+
       setBag((prev) => {
         const next = prev.map((it) => ({ ...it }));
         if (incoming.category === 'fabric') {

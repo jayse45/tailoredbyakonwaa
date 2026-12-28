@@ -5,6 +5,7 @@ import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 import { useAtelier } from '@/context/AtelierContext';
 import { BUSINESS } from '@/lib/catalog';
+import { trackMetaEvent } from '@/lib/tracking';
 import { buildWaLink, formatBagOrderMessage } from '@/lib/whatsapp';
 import styles from './site.module.css';
 
@@ -42,6 +43,12 @@ export function GlobalBagDrawer() {
       customerName,
       deliveryLocation: location,
       eventDate
+    });
+    trackMetaEvent('Lead', {
+      content_name: 'Atelier Bag WhatsApp Order',
+      value: bagTotalGhs,
+      currency: 'GHS',
+      num_items: bag.length
     });
     window.open(buildWaLink(BUSINESS.phone, msg), '_blank', 'noopener,noreferrer');
   };

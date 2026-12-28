@@ -6,6 +6,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three';
 import { useAtelier } from '@/context/AtelierContext';
 import { BUSINESS, FABRICS, getFabricById, LookCategory, LOOKS } from '@/lib/catalog';
+import { trackMetaEvent } from '@/lib/tracking';
 import { CURRENCIES, formatBespokeRequestMessage, formatBagOrderMessage, formatQuickEnquiryMessage, buildWaLink } from '@/lib/whatsapp';
 import styles from './v2.module.css';
 
@@ -786,6 +787,12 @@ export default function V2GalleryClient() {
       measurements: { bust, waist, hips, length: lenVal },
       deliveryLocation: selectedDelivery
     });
+    trackMetaEvent('Lead', {
+      content_name: activeLook.name,
+      content_category: '3D Gallery Bespoke Enquiry',
+      value: activeLook.priceGhs,
+      currency: 'GHS'
+    });
     window.open(buildWaLink(BUSINESS.phone, msg), '_blank', 'noopener,noreferrer');
   };
 
@@ -798,6 +805,12 @@ export default function V2GalleryClient() {
       customerName: dName,
       eventDate: dDate,
       deliveryLocation: dLoc
+    });
+    trackMetaEvent('Lead', {
+      content_name: '3D Gallery Bag WhatsApp Order',
+      value: bagTotalGhs,
+      currency: 'GHS',
+      num_items: bag.length
     });
     window.open(buildWaLink(BUSINESS.phone, msg), '_blank', 'noopener,noreferrer');
   };
@@ -1017,6 +1030,12 @@ export default function V2GalleryClient() {
                         itemName: activeLook.name,
                         priceLabel: formatPrice(activeLook.priceGhs),
                         question: 'Could you share fabric availability and fitting dates?'
+                      });
+                      trackMetaEvent('Lead', {
+                        content_name: activeLook.name,
+                        content_category: '3D Gallery Quick Enquiry',
+                        value: activeLook.priceGhs,
+                        currency: 'GHS'
                       });
                       window.open(buildWaLink(BUSINESS.phone, msg), '_blank', 'noopener,noreferrer');
                     }}

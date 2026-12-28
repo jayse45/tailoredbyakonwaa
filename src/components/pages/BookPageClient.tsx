@@ -5,6 +5,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { SiteShell } from '@/components/site/SiteShell';
 import { useAtelier } from '@/context/AtelierContext';
 import { BUSINESS, FABRICS, LOOKS } from '@/lib/catalog';
+import { trackMetaEvent } from '@/lib/tracking';
 import { buildWaLink, formatBespokeRequestMessage } from '@/lib/whatsapp';
 import styles from './pages.module.css';
 
@@ -79,6 +80,10 @@ export function BookPageClient() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    trackMetaEvent('Lead', {
+      content_name: service,
+      content_category: 'Bespoke Booking'
+    });
     window.open(buildWaLink(BUSINESS.phone, previewMsg), '_blank', 'noopener,noreferrer');
   };
 

@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import { SiteShell } from '@/components/site/SiteShell';
 import { useAtelier } from '@/context/AtelierContext';
 import { BUSINESS, FABRICS, LOOKS } from '@/lib/catalog';
+import { trackMetaEvent } from '@/lib/tracking';
 import { buildWaLink, formatHisHersMessage } from '@/lib/whatsapp';
 import styles from './pages.module.css';
 
@@ -30,6 +31,11 @@ export function HisHersPageClient() {
       eventDate,
       customerName: names,
       note: notes
+    });
+    trackMetaEvent('Lead', {
+      content_name: 'His & Hers Bespoke Brief',
+      value: COUPLE_LOOK.priceGhs,
+      currency: 'GHS'
     });
     window.open(buildWaLink(BUSINESS.phone, msg), '_blank', 'noopener,noreferrer');
   };
